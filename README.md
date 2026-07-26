@@ -4,4 +4,4 @@ repositori soal ITFest 2026
 
 ## Flag Format 
 
-`^ITFEST26{[ -~]+}$`
+`^ITFest26{[ -~]+}$`
