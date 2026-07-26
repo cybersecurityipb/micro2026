@@ -17,5 +17,5 @@ Metadata before megabytes
 
 ## Flag
 ```
-ITFest26{th1s_pl4c3_h0lds_such_sp3c14l_m3m0r1es}
+ITFest26{th1s_pl4c3_h0lds_such_sp3c14L_m3m0r1es}
 ```
