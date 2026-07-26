@@ -1,0 +1,169 @@
+/* Tampilan Bang Durr — black & white. */
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --line: #000000;
+  --dim: #666666;
+  --soft: #f4f4f4;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+/* nav */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  border-bottom: 2px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+.brand {
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 14px;
+}
+.links a {
+  color: var(--ink);
+  text-decoration: none;
+  margin-left: 20px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.links a:hover { text-decoration: underline; }
+
+/* hero */
+.hero {
+  padding: 80px 28px 60px;
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 {
+  font-size: clamp(48px, 12vw, 120px);
+  line-height: 0.95;
+  margin: 0 0 20px;
+  letter-spacing: -2px;
+}
+.hero p {
+  max-width: 520px;
+  font-size: 18px;
+  color: var(--dim);
+  margin: 0;
+}
+
+/* sections */
+.section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 28px;
+  border-bottom: 1px solid var(--line);
+}
+.section h2 {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0 0 24px;
+}
+.lead { color: var(--dim); margin-top: 0; }
+.meta {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.specimen {
+  font-size: 44px;
+  line-height: 1.2;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* type tester */
+.fld {
+  display: block;
+  margin: 16px 0;
+}
+.fld > span {
+  display: block;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+.fld input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 16px;
+}
+.fld input[type="range"] { width: 100%; accent-color: #000; }
+
+button {
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  padding: 10px 26px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+button:hover { background: var(--bg); color: var(--ink); }
+
+#preview {
+  min-height: 60px;
+  transition: font-size 0.05s linear;
+}
+
+.values {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 14px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* footer */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer .q { font-style: italic; font-family: Georgia, serif; }
+
+em { font-style: italic; }
