@@ -23,16 +23,16 @@ INVESTIGATION NOTES:
 
 Someone hired an assassin to commit the murder. 
 
-
 Find both the assassin and the person who hired them.
 
-FLAG FORMAT:
-ITFEST26{AssassinName_PersonWhoHired}
+----------------------------------------------------------
+
+FLAG FORMAT: ITFEST26{AssassinName_PersonWhoHired}
 
 Example:
-Assassin: Caroline W
-Person who Hired: Brandon C
-Flag: ITFEST26{Caroline_Brandon}
+- Assassin: Caroline W
+- Person who Hired: Brandon C
+- Flag: ITFEST26{Caroline_Brandon}
 
 ## Hint
 Try to look for some suspicious keywords.
