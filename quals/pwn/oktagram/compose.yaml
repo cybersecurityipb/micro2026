@@ -1,0 +1,25 @@
+services:
+  oktagram:
+    build:
+      context: .
+    environment:
+      # Local-only default. GZCTF supplies this variable automatically.
+      GZCTF_FLAG: "${GZCTF_FLAG:-ITFEST{local_dynamic_flag}}"
+    ports:
+      - "1337:1337"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Needed only during entrypoint startup to drop from root to UID/GID 10001.
+    cap_add:
+      - SETUID
+      - SETGID
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0

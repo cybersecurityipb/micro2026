@@ -1,0 +1,11 @@
+README.md
+compose.yaml
+.git
+.env
+.env.*
+flag
+flag.txt
+flag.txt.*
+*.tar
+*.tar.gz
+*.zip
