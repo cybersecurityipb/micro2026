@@ -1,8 +1,4 @@
 # Traitor
-
-**Flag format:**
-`ITFest26{...}`
-
 ---
 
 Sensitive internal company data has been leaked. Investigators suspect an
@@ -31,3 +27,9 @@ Can you uncover the trail of evidence and reconstruct what happened?
 ## File Password
 
 `6a698600-a5dc-83ec-9ab3-0ea9d1c1f24a`
+
+## Solve Path
+
+`find URL` > `export browser artifacts` > `decrypt DPAPI masterkey` > `decrypt Login Data blob` > `login to second web` > `find document password` > `recover deleted PDF` > `flag`
+
+**Relevant artifacts:** `History`, `Login Data`, `Local State`, `SAM`, `SYSTEM`, `Microsoft\Protect\*.`, `$Recycle.Bin\SID\pdf`
