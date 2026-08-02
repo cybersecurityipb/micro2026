@@ -1,0 +1,13 @@
+services:
+  broken:
+    build: .
+    image: broken:latest
+    container_name: broken-local
+    ports:
+      - "1337:1337"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: 512m
+    cpus: 1.0
