@@ -2,7 +2,7 @@
 
 ## Description
 
-Every signature is unique, but the backup signer keeps the same rhythm after boot. Study the samples, separate the noise, and recover the secret hidden inside the clockwork.
+Every signature is unique, but the backup signer keeps the same rhythm after boot. Help me study these samples, separate the noise, and recover something.
 
 ## Release
 
