@@ -1,0 +1,12 @@
+services:
+  nguyenpp:
+    build: .
+    environment:
+      GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{nguY3n1us_st3Rn1us_p1us_p1us_4rch1v3_local}}"
+    ports:
+      - "5000:5000"
+    command:
+      - socat
+      - TCP-LISTEN:5000,reuseaddr,fork
+      - EXEC:timeout 120 python3 service.py,stderr
+    restart: unless-stopped
