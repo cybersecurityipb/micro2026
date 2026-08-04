@@ -51,7 +51,7 @@ def compress(point):
     prefix = "02" if y % 2 == 0 else "03"
     return prefix + f"{x:064x}"
 
-def nearest_integer(value: Fraction) -> int:
+def nearest_integer(value):
     floor = value.numerator // value.denominator
     remainder = value - floor
     if remainder > Fraction(1, 2):
@@ -97,7 +97,7 @@ def lll_reduce(basis, delta=Fraction(3, 4)):
             k = max(k - 1, 1)
     return basis
 
-def signed_mod(value: int, modulus: int) -> int:
+def signed_mod(value, modulus):
     value %= modulus
     return value - modulus if value > modulus // 2 else value
 
@@ -106,7 +106,7 @@ def prepare(sample):
     r = int(sample["r"], 16)
     s = int(sample["s"], 16)
     inverse_s = pow(s, -1, N)
-    # k_i = a_i + t_i*d (mod N)
+
     return (message_hash * inverse_s) % N, (r * inverse_s) % N
 
 def build_lattice(subset):
@@ -149,14 +149,17 @@ def recover_private_key(samples, expected_public_key):
 
             sign = vector[-1] // (N * BOUND)
             candidate = (sign * (vector[-2] // BOUND)) % N
+
             if candidate == 0:
                 continue
 
             residuals = [signed_mod(t * candidate + a, N) for a, t in zip(a_values, t_values)]
             if not all(abs(value) < BOUND for value in residuals):
                 continue
+
             if compress(scalar_mult(candidate)) == expected_public_key:
                 return candidate, subset_numbers
+
     raise RuntimeError("private key not recovered; check LOW_BITS and the instance")
 
 def derive_key(private_key):
@@ -168,11 +171,13 @@ def decrypt_flag(encrypted, private_key):
     ciphertext = bytes.fromhex(encrypted["ciphertext"])
     supplied_tag = bytes.fromhex(encrypted["tag"])
     expected_tag = hmac.new(key, b"tag|" + nonce + ciphertext, hashlib.sha256).digest()[:16]
+
     if not hmac.compare_digest(supplied_tag, expected_tag):
         raise RuntimeError("authentication failed")
 
     stream = bytearray()
     counter = 0
+
     while len(stream) < len(ciphertext):
         stream.extend(hashlib.sha256(b"stream|" + key + nonce + counter.to_bytes(4, "big")).digest())
         counter += 1
@@ -182,9 +187,11 @@ def decrypt_flag(encrypted, private_key):
 def main(): 
     if len(sys.argv) != 2:
         raise SystemExit(f"usage: {Path(sys.argv[0]).name} output.json")
+
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     private_key, subset = recover_private_key(data["samples"], data["public_key_compressed"])
     flag = decrypt_flag(data["encrypted_flag"], private_key)
+
     print(f"[+] vulnerable sample indexes: {', '.join(map(str, subset))}")
     print(f"[+] private key: 0x{private_key:064x}")
     print(f"[+] flag: {flag}")
