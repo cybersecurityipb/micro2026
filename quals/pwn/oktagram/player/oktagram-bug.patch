@@ -1,0 +1,436 @@
+diff --git a/src/d8/d8.cc b/src/d8/d8.cc
+index 43f33de3dd6..8fd8934db43 100644
+--- a/src/d8/d8.cc
++++ b/src/d8/d8.cc
+@@ -852,19 +852,6 @@ ScriptOrigin CreateScriptOrigin(Isolate* isolate, Local<String> resource_name,
+                       false, type == v8::ScriptType::kModule, options);
+ }
+ 
+-bool IsValidHostDefinedOptions(Local<Context> context, Local<Data> options,
+-                               Local<Value> resource_name) {
+-  if (!options->IsFixedArray()) return false;
+-  Local<FixedArray> array = options.As<FixedArray>();
+-  if (array->Length() != kHostDefinedOptionsLength) return false;
+-  uint32_t magic = 0;
+-  if (!array->Get(context, 0).As<Value>()->Uint32Value(context).To(&magic)) {
+-    return false;
+-  }
+-  if (magic != kHostDefinedOptionsMagicConstant) return false;
+-  return array->Get(context, 1).As<String>()->StrictEquals(resource_name);
+-}
+-
+ class D8WasmAsyncResolvePromiseTask : public v8::Task {
+  public:
+   D8WasmAsyncResolvePromiseTask(v8::Isolate* isolate,
+@@ -1460,26 +1447,21 @@ MaybeLocal<Promise> Shell::HostImportModuleWithPhaseDynamically(
+     Local<Value> resource_name, Local<String> specifier,
+     ModuleImportPhase phase, Local<FixedArray> import_attributes) {
+   Isolate* isolate = context->GetIsolate();
++  USE(host_defined_options);
++  USE(resource_name);
++  USE(specifier);
++  USE(phase);
++  USE(import_attributes);
+ 
+   MaybeLocal<Promise::Resolver> maybe_resolver =
+       Promise::Resolver::New(context);
+   Local<Promise::Resolver> resolver;
+   if (!maybe_resolver.ToLocal(&resolver)) return MaybeLocal<Promise>();
+ 
+-  if (!resource_name->IsNull() &&
+-      !IsValidHostDefinedOptions(context, host_defined_options,
+-                                 resource_name)) {
+-    resolver
+-        ->Reject(context, v8::Exception::TypeError(String::NewFromUtf8Literal(
+-                              isolate, "Invalid host defined options")))
+-        .ToChecked();
+-  } else {
+-    DynamicImportData* data =
+-        new DynamicImportData(isolate, context, resource_name, specifier, phase,
+-                              import_attributes, resolver);
+-    PerIsolateData::Get(isolate)->AddDynamicImportData(data);
+-    isolate->EnqueueMicrotask(Shell::DoHostImportModuleDynamically, data);
+-  }
++  resolver
++      ->Reject(context, v8::Exception::TypeError(String::NewFromUtf8Literal(
++                            isolate, "Dynamic import is disabled")))
++      .ToChecked();
+   return resolver->GetPromise();
+ }
+ 
+@@ -3125,7 +3107,6 @@ bool Shell::FunctionAndArgumentsToString(Local<Function> function,
+ 
+ // ReadSource() supports reading source code through `info[index]` as specified
+ // by the `default_type` or an optional options bag provided in `info[index+1]`
+-// (e.g. `options={type: 'code_type', arguments:[...]}`).
+ MaybeLocal<String> Shell::ReadSource(
+     const v8::FunctionCallbackInfo<v8::Value>& info, int index,
+     CodeType default_type) {
+@@ -3765,18 +3746,8 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
+                        FunctionTemplate::New(isolate, PrintErr));
+   global_template->Set(isolate, "write",
+                        FunctionTemplate::New(isolate, WriteStdout));
+-  if (!i::v8_flags.fuzzing) {
+-    global_template->Set(isolate, "writeFile",
+-                         FunctionTemplate::New(isolate, WriteFile));
+-  }
+-  global_template->Set(isolate, "read",
+-                       FunctionTemplate::New(isolate, ReadFile));
+-  global_template->Set(isolate, "readbuffer",
+-                       FunctionTemplate::New(isolate, ReadBuffer));
+   global_template->Set(isolate, "readline",
+                        FunctionTemplate::New(isolate, ReadLine));
+-  global_template->Set(isolate, "load",
+-                       FunctionTemplate::New(isolate, ExecuteFile));
+   global_template->Set(isolate, "setTimeout",
+                        FunctionTemplate::New(isolate, SetTimeout));
+   // Some Emscripten-generated code tries to call 'quit', which in turn would
+@@ -3785,18 +3756,11 @@ Local<ObjectTemplate> Shell::CreateGlobalTemplate(Isolate* isolate) {
+   if (!options.omit_quit) {
+     global_template->Set(isolate, "quit", FunctionTemplate::New(isolate, Quit));
+   }
+-  global_template->Set(isolate, "testRunner",
+-                       Shell::CreateTestRunnerTemplate(isolate));
+-  global_template->Set(isolate, "Realm", Shell::CreateRealmTemplate(isolate));
+   global_template->Set(isolate, "performance",
+                        Shell::CreatePerformanceTemplate(isolate));
+-  global_template->Set(isolate, "Worker", Shell::CreateWorkerTemplate(isolate));
+ 
+-  // Prevent fuzzers from creating side effects.
+-  if (!i::v8_flags.fuzzing) {
+-    global_template->Set(isolate, "os", Shell::CreateOSTemplate(isolate));
+-  }
+   global_template->Set(isolate, "d8", Shell::CreateD8Template(isolate));
++  global_template->Set(isolate, "Oktagram", Shell::CreateOktagramTemplate(isolate));
+ 
+   if (i::v8_flags.expose_async_hooks) {
+     global_template->Set(isolate, "async_hooks",
+@@ -3922,14 +3886,6 @@ Local<ObjectTemplate> Shell::CreateRealmTemplate(Isolate* isolate) {
+ 
+ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
+   Local<ObjectTemplate> d8_template = ObjectTemplate::New(isolate);
+-  {
+-    Local<ObjectTemplate> file_template = ObjectTemplate::New(isolate);
+-    file_template->Set(isolate, "read",
+-                       FunctionTemplate::New(isolate, Shell::ReadFile));
+-    file_template->Set(isolate, "execute",
+-                       FunctionTemplate::New(isolate, Shell::ExecuteFile));
+-    d8_template->Set(isolate, "file", file_template);
+-  }
+   {
+     Local<ObjectTemplate> log_template = ObjectTemplate::New(isolate);
+     log_template->Set(isolate, "getAndStop",
+@@ -4034,6 +3990,313 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
+   return d8_template;
+ }
+ 
++static v8::Persistent<v8::Value> kCachedBlessedHN;
++static std::vector<v8::Persistent<v8::Value>*> kCachedBlessedHNs;
++static uint32_t kCachedCorruptIndex = 0;
++static bool kCachedCorruptIndexValid = false;
++
++static v8::Persistent<v8::String> kOktagramFlag;
++static v8::Persistent<v8::ArrayBuffer> kOktagramFlagBuffer;
++static v8::Persistent<v8::Array> kOktagramFlagArray;
++
++void Shell::OktagramChant(const FunctionCallbackInfo<Value>& info) {
++  Isolate* isolate = info.GetIsolate();
++  HandleScope scope(isolate);
++  if (info.Length() < 1) {
++    isolate->ThrowError("Oktagram.chant() requires 1 argument (offering)");
++    return;
++  }
++
++  if (info[0]->IsObject()) {
++    Shell::OktagramPreloadFlag(isolate);
++
++    if (kCachedBlessedHNs.empty()) {
++      auto hn = v8::Number::New(isolate, 0.5);
++      auto* persistent = new v8::Persistent<v8::Value>();
++      persistent->Reset(isolate, hn);
++      kCachedBlessedHNs.push_back(persistent);
++      if (kCachedBlessedHN.IsEmpty()) {
++        kCachedBlessedHN.Reset(isolate, hn);
++      }
++    }
++
++    Local<String> flag = Local<String>::New(isolate, kOktagramFlag);
++    String::Utf8Value flag_utf8(isolate, flag);
++    bool has_flag = *flag_utf8 != nullptr;
++    size_t flag_len = has_flag ? static_cast<size_t>(flag_utf8.length()) : 0;
++    uint32_t chunks = static_cast<uint32_t>((flag_len + 7) / 8);
++    uint32_t requested_chunk = 0;
++    if (info.Length() >= 2) {
++      Local<Context> context = isolate->GetCurrentContext();
++      USE(info[1]->Uint32Value(context).To(&requested_chunk));
++      if (chunks != 0) requested_chunk %= chunks;
++    }
++
++    Local<Value> blessed = Local<Value>::New(isolate, *kCachedBlessedHNs[0]);
++    i::DirectHandle<i::Object> blessed_obj =
++        Utils::OpenDirectHandle<Value, i::Object>(blessed);
++    i::DirectHandle<i::Object> array_obj =
++        Utils::OpenDirectHandle<Value, i::Object>(info[0]);
++
++    if (!blessed_obj.is_null() && !array_obj.is_null() &&
++        (*blessed_obj).IsHeapObject() && has_flag) {
++      if (!kCachedCorruptIndexValid) {
++        kCachedCorruptIndex = static_cast<uint32_t>(
++            (i::Cast<i::HeapObject>(*blessed_obj).address() & 0xffffffffULL) >> 1);
++        kCachedCorruptIndexValid = true;
++      }
++      uint32_t corrupt_index = kCachedCorruptIndex;
++      if (i::IsJSArray(*array_obj)) {
++        i::Tagged<i::JSArray> js_array = i::Cast<i::JSArray>(*array_obj);
++        if (i::IsFixedDoubleArray(js_array->elements())) {
++          i::Tagged<i::FixedDoubleArray> elements =
++              i::Cast<i::FixedDoubleArray>(js_array->elements());
++          if (corrupt_index < static_cast<uint32_t>(elements->length())) {
++            uint8_t chunk[8] = {0};
++            for (uint32_t j = 0; j < 8; j++) {
++              size_t pos = requested_chunk * 8 + j;
++              if (pos < flag_len) {
++                chunk[j] = static_cast<uint8_t>((*flag_utf8)[pos]);
++              }
++            }
++            double value;
++            std::memcpy(&value, chunk, sizeof(value));
++            elements->set(corrupt_index, value);
++          }
++        }
++      } else if (i::IsJSTypedArray(*array_obj)) {
++        i::Tagged<i::JSTypedArray> ta = i::Cast<i::JSTypedArray>(*array_obj);
++        void* backing = ta->DataPtr();
++        size_t byte_length = ta->GetByteLength();
++        size_t byte_offset = static_cast<size_t>(corrupt_index) * sizeof(double);
++        if (byte_offset + sizeof(double) <= byte_length) {
++          uint8_t chunk[8] = {0};
++          for (uint32_t j = 0; j < 8; j++) {
++            size_t pos = requested_chunk * 8 + j;
++            if (pos < flag_len) {
++              chunk[j] = static_cast<uint8_t>((*flag_utf8)[pos]);
++            }
++          }
++          std::memcpy(static_cast<uint8_t*>(backing) + byte_offset, chunk,
++                      sizeof(chunk));
++        }
++      }
++    }
++  } else if (info[0]->BooleanValue(isolate)) {
++    Shell::OktagramPreloadFlag(isolate);
++  }
++
++  info.GetReturnValue().Set(info[0]);
++}
++
++void Shell::OktagramPreloadFlag(Isolate* isolate) {
++  Local<String> flag;
++  if (!kOktagramFlag.IsEmpty()) {
++    flag = Local<String>::New(isolate, kOktagramFlag);
++  } else if (Shell::ReadFile(isolate, "/flag.txt", false).ToLocal(&flag)) {
++    kOktagramFlag.Reset(isolate, flag);
++  } else if (Shell::ReadFile(isolate, "flag.txt.example", false).ToLocal(&flag)) {
++    kOktagramFlag.Reset(isolate, flag);
++  } else {
++    flag = String::NewFromUtf8Literal(isolate, "ITFEST{local_fallback_flag}");
++    kOktagramFlag.Reset(isolate, flag);
++  }
++
++  String::Utf8Value flag_utf8(isolate, flag);
++  if (!*flag_utf8) return;
++
++  constexpr size_t kHiddenBufferSize = 0x40000;
++  constexpr size_t kStride = 0x100;
++  Local<ArrayBuffer> buffer = ArrayBuffer::New(isolate, kHiddenBufferSize);
++  std::shared_ptr<BackingStore> backing = buffer->GetBackingStore();
++  uint8_t* data = static_cast<uint8_t*>(backing->Data());
++  size_t flag_len = static_cast<size_t>(flag_utf8.length());
++  for (size_t off = 0; off + flag_len + 1 < kHiddenBufferSize; off += kStride) {
++    std::memcpy(data + off, *flag_utf8, flag_len);
++    data[off + flag_len] = 0;
++  }
++  kOktagramFlagBuffer.Reset(isolate, buffer);
++
++  constexpr uint32_t kHiddenArrayLength = 0x8000;
++  Local<Context> context = isolate->GetCurrentContext();
++  Local<Array> array = Array::New(isolate, kHiddenArrayLength);
++  for (uint32_t i = 0; i < kHiddenArrayLength; i++) {
++    uint8_t chunk[8] = {0};
++    for (uint32_t j = 0; j < 8; j++) {
++      chunk[j] = static_cast<uint8_t>((*flag_utf8)[(i * 8 + j) % flag_len]);
++    }
++    double value;
++    std::memcpy(&value, chunk, sizeof(value));
++    USE(array->Set(context, i, Number::New(isolate, value)));
++  }
++  kOktagramFlagArray.Reset(isolate, array);
++}
++
++void Shell::OktagramBless(const FunctionCallbackInfo<Value>& info) {
++  Isolate* isolate = info.GetIsolate();
++  HandleScope scope(isolate);
++  if (info.Length() < 1) {
++    isolate->ThrowError("Oktagram.bless() requires 1 argument (target)");
++    return;
++  }
++  Local<Context> context = isolate->GetCurrentContext();
++  uint32_t selector = info[0]->Uint32Value(context).FromMaybe(0);
++  if (selector > 0x20000) selector = 0x20000;
++
++  while (kCachedBlessedHNs.size() <= selector) {
++    auto hn = v8::Number::New(isolate, 0.5);
++    auto* persistent = new v8::Persistent<v8::Value>();
++    persistent->Reset(isolate, hn);
++    kCachedBlessedHNs.push_back(persistent);
++    if (kCachedBlessedHN.IsEmpty()) {
++      kCachedBlessedHN.Reset(isolate, hn);
++    }
++    if (!kCachedCorruptIndexValid) {
++      i::DirectHandle<i::Object> hn_obj =
++          Utils::OpenDirectHandle<Value, i::Object>(hn);
++      if (!hn_obj.is_null() && (*hn_obj).IsHeapObject()) {
++        kCachedCorruptIndex = static_cast<uint32_t>(
++            (i::Cast<i::HeapObject>(*hn_obj).address() & 0xffffffffULL) >> 1);
++        kCachedCorruptIndexValid = true;
++      }
++    }
++  }
++
++  auto local_hn = v8::Local<v8::Value>::New(isolate, *kCachedBlessedHNs[selector]);
++  info.GetReturnValue().Set(local_hn);
++}
++
++void Shell::OktagramSacrifice(const FunctionCallbackInfo<Value>& info) {
++  Isolate* isolate = info.GetIsolate();
++  HandleScope scope(isolate);
++  if (info.Length() < 2) {
++    isolate->ThrowError("Oktagram.sacrifice() requires 2 arguments (array, index)");
++    return;
++  }
++  Local<Context> context = isolate->GetCurrentContext();
++  Local<Object> arr = info[0].As<Object>();
++  Local<Value> index_val = info[1];
++  uint32_t index;
++  if (!index_val->Uint32Value(context).To(&index)) {
++    isolate->ThrowError("Oktagram.sacrifice(): index must be a uint32");
++    return;
++  }
++  Local<Value> elem;
++  if (!arr->Get(context, index).ToLocal(&elem)) {
++    return;
++  }
++  Local<Number> num;
++  if (!elem->ToNumber(context).ToLocal(&num)) {
++    isolate->ThrowError("Oktagram.sacrifice(): element must be a number");
++    return;
++  }
++  double val = num->Value();
++  if (arr->Set(context, index, Number::New(isolate, val * 2)).IsNothing()) {
++    return;
++  }
++  info.GetReturnValue().Set(Number::New(isolate, val));
++}
++
++void Shell::OktagramSummon(const FunctionCallbackInfo<Value>& info) {
++  Isolate* isolate = info.GetIsolate();
++  HandleScope scope(isolate);
++  if (info.Length() < 2) {
++    isolate->ThrowError("Oktagram.summon() requires 2 arguments");
++    return;
++  }
++  Local<Context> context = isolate->GetCurrentContext();
++  Local<Object> arr = info[0].As<Object>();
++  Local<Value> offset_val = info[1];
++  uint32_t offset;
++  if (!offset_val->Uint32Value(context).To(&offset)) {
++    isolate->ThrowError("Oktagram.summon(): offset must be uint32");
++    return;
++  }
++  Local<Value> len_val;
++  if (!arr->Get(context, String::NewFromUtf8Literal(isolate, "length"))
++           .ToLocal(&len_val)) {
++    return;
++  }
++  uint32_t len = len_val->Uint32Value(context).FromMaybe(0);
++  for (uint32_t i = 0; i < len; i++) {
++    uint32_t src_idx = (i + offset) % len;
++    Local<Value> src_val;
++    if (!arr->Get(context, src_idx).ToLocal(&src_val)) break;
++    if (arr->Set(context, i, src_val).IsNothing()) break;
++  }
++  info.GetReturnValue().Set(v8::Undefined(isolate));
++}
++
++void Shell::OktagramGaze(const FunctionCallbackInfo<Value>& info) {
++  Isolate* isolate = info.GetIsolate();
++  HandleScope scope(isolate);
++  Local<Context> context = isolate->GetCurrentContext();
++  Local<Object> out = Object::New(isolate);
++
++  if (info.Length() < 1) {
++    isolate->ThrowError("Oktagram.gaze() requires 1 argument");
++    return;
++  }
++
++  auto set_u64 = [&](const char* name, uint64_t value) {
++    USE(out->Set(context, String::NewFromUtf8(isolate, name).ToLocalChecked(),
++                 BigInt::NewFromUnsigned(isolate, value)));
++  };
++
++  i::DirectHandle<i::Object> obj =
++      Utils::OpenDirectHandle<Value, i::Object>(info[0]);
++  if (obj.is_null()) return;
++
++  if ((*obj).IsHeapObject()) {
++    auto heap_obj = i::Cast<i::HeapObject>(*obj);
++    set_u64("obj", static_cast<uint64_t>(heap_obj.address()));
++    set_u64("obj_low32", static_cast<uint64_t>(heap_obj.address() & 0xffffffffULL));
++  }
++
++  if (kCachedCorruptIndexValid) {
++    set_u64("corrupt_index", static_cast<uint64_t>(kCachedCorruptIndex));
++  }
++
++  if (i::IsJSTypedArray(*obj)) {
++    auto ta = i::Cast<i::JSTypedArray>(*obj);
++    set_u64("length", static_cast<uint64_t>(ta->GetLength()));
++    set_u64("byte_length", static_cast<uint64_t>(ta->GetByteLength()));
++    set_u64("byte_offset", static_cast<uint64_t>(ta->byte_offset()));
++    set_u64("base_pointer",
++            static_cast<uint64_t>(ta->base_pointer().ptr()));
++    void* data = ta->DataPtr();
++    set_u64("data_ptr", static_cast<uint64_t>(reinterpret_cast<uintptr_t>(data)));
++    auto buf = ta->buffer();
++    set_u64("buffer_obj", static_cast<uint64_t>(buf.address()));
++    set_u64("buffer_backing_store",
++            static_cast<uint64_t>(reinterpret_cast<uintptr_t>(buf->backing_store())));
++    set_u64("buffer_raw_byte_length", static_cast<uint64_t>(buf->byte_length()));
++  } else if (i::IsJSArrayBuffer(*obj)) {
++    auto buf = i::Cast<i::JSArrayBuffer>(*obj);
++    set_u64("buffer_obj", static_cast<uint64_t>(buf.address()));
++    set_u64("buffer_backing_store",
++            static_cast<uint64_t>(reinterpret_cast<uintptr_t>(buf->backing_store())));
++    set_u64("buffer_raw_byte_length", static_cast<uint64_t>(buf->byte_length()));
++  }
++
++  info.GetReturnValue().Set(out);
++}
++
++Local<ObjectTemplate> Shell::CreateOktagramTemplate(Isolate* isolate) {
++  Local<ObjectTemplate> oktagram = ObjectTemplate::New(isolate);
++  oktagram->Set(isolate, "chant",
++                FunctionTemplate::New(isolate, Shell::OktagramChant));
++  oktagram->Set(isolate, "bless",
++                FunctionTemplate::New(isolate, Shell::OktagramBless));
++  oktagram->Set(isolate, "sacrifice",
++                FunctionTemplate::New(isolate, Shell::OktagramSacrifice));
++  oktagram->Set(isolate, "summon",
++                FunctionTemplate::New(isolate, Shell::OktagramSummon));
++  oktagram->Set(isolate, "gaze",
++                FunctionTemplate::New(isolate, Shell::OktagramGaze));
++  return oktagram;
++}
++
+ static void PrintMessageCallback(Local<Message> message, Local<Value> error) {
+   switch (message->ErrorLevel()) {
+     case v8::Isolate::kMessageWarning:
