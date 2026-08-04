@@ -25,6 +25,11 @@ ITFest26{nguY3n1us_st3Rn1us_p1us_p1us_4rch1v3_<dynamic>}
 - `attachments/chall.sage`
 - `service.py`
 
+## Connection
+ ```bash
+  nc <host> 5000
+```
+
 ## Solution
 Solve the Magic RSA gate first to unlock the full point archive. After that,
 recover the elliptic-curve parameters from the public points, extract the
