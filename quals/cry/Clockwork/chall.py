@@ -40,7 +40,7 @@ def point_add(left, right):
     
     return x3, (slope * (x1 - x3) - y1) % P
 
-def scalar_mult(value: int, point: tuple[int, int]):
+def scalar_mult(value, point):
     result = None
     addend = point
     while value:
@@ -50,11 +50,11 @@ def scalar_mult(value: int, point: tuple[int, int]):
         value >>= 1
     return result
 
-def compress(point: tuple[int, int]) -> str:
+def compress(point):
     x, y = point
     return (b"\x02" if y % 2 == 0 else b"\x03").hex() + x.to_bytes(32, "big").hex()
 
-def sign(message: bytes, private_key: int, nonce: int) -> dict[str, str]:
+def sign(message, private_key, nonce):
     digest = hashlib.sha256(message).digest()
     h = int.from_bytes(digest, "big")
     r = scalar_mult(nonce, G)[0] % N
@@ -69,22 +69,20 @@ def sign(message: bytes, private_key: int, nonce: int) -> dict[str, str]:
     }
 
 class BackupSignerRng:
-    """A flawed device RNG: only the lower half changes after boot."""
-
     def __init__(self):
         self.boot_state = secrets.randbits(256 - LOW_BITS)
 
-    def next_nonce(self) -> int:
+    def next_nonce(self):
         while True:
             nonce = (self.boot_state << LOW_BITS) | secrets.randbits(LOW_BITS)
             if 1 <= nonce < N:
                 return nonce
 
-def derive_key(private_key: int) -> bytes:
+def derive_key(private_key):
     material = private_key.to_bytes(32, "big")
     return hashlib.sha256(b"ITFest2026|Clockwork|" + material).digest()
 
-def encrypt_flag(flag: bytes, private_key: int) -> dict[str, str]:
+def encrypt_flag(flag, private_key):
     key = derive_key(private_key)
     nonce = secrets.token_bytes(16)
     stream = bytearray()
@@ -96,7 +94,7 @@ def encrypt_flag(flag: bytes, private_key: int) -> dict[str, str]:
     tag = hmac.new(key, b"tag|" + nonce + ciphertext, hashlib.sha256).digest()[:16]
     return {"nonce": nonce.hex(), "ciphertext": ciphertext.hex(), "tag": tag.hex()}
 
-def main() -> None:
+def main():
     with open("flag.txt","rb") as f:
         FLAG = f.read().rstrip()
 
