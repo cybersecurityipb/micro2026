@@ -1,7 +1,7 @@
 # Nguyen++
 
 ## Author
-ji4xuu
+`ji4xuu`
 
 ## Categories
 Cryptography
