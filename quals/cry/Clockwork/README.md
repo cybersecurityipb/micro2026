@@ -6,7 +6,8 @@
 ## Categories
 Cryptography
 
-## DescriptionEvery signature is unique, but the backup signer keeps the same rhythm after boot. Help me study these samples, separate the noise, and recover something.
+## Description
+Every signature is unique, but the backup signer keeps the same rhythm after boot. Help me study these samples, separate the noise, and recover something.
 
 ## Hint
 1. The clock changes on every tick, but part of its mechanism remains fixed after boot.
