@@ -1,5 +1,12 @@
-Kingdom of Catofel
+# Kingdom of Catofel
 
+## Author
+nuby
+
+## Categories
+Misc
+
+## Description 
 Greeting, young adventurers! Welcome to Kingdom of Catofel. Looking for a legendary flag, I guess? 
 
 An elf, realizing your high potential, decided to lead you to a magic chest with the flag inside. But the chest, since it contains the most valuable treasure, needs a key which is as magical as the chest. 
@@ -16,3 +23,11 @@ In order to acquire the magic key, the elf gave you some relics:
 These relics could help you to unlock the chest and claim the flag.
 
 Good luck, adventurers. Beware of the kaiju. Happy traveling!
+
+## Hint
+Pay attention to the order of places
+
+## Flag
+```
+ITFEST26{c0n9r4tul4t10n5}
+```
