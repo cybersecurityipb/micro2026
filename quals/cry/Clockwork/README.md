@@ -3,34 +3,18 @@
 ## Author
 `Kae`
 
-## Description
-Every signature is unique, but the backup signer keeps the same rhythm after boot. Help me study these samples, separate the noise, and recover something.
-
-## Release
-- chall.py
-
-## Flag
-`ITFest2026{h4lf_th3_n0nc3_stuck_0n_th3_s4m3_tick}`
-
-===============
-# Prime Era
-
-## Author
-`Kae`
-
 ## Categories
 Cryptography
 
-## Description
-Really? I can create my own RSA?
+## DescriptionEvery signature is unique, but the backup signer keeps the same rhythm after boot. Help me study these samples, separate the noise, and recover something.
 
 ## Hint
-1. Some composite numbers can pass probabilistic prime test.
-2. Learn Francois Arnault's construction.
+1. The clock changes on every tick, but part of its mechanism remains fixed after boot.
+2. Four samples share the same upper 128 bits of their nonces. Subtract a reference sample, treat the nonce differences as bounded values, and formulate a Hidden Number Problem. Not every sample belongs in the lattice.
 
 ## Flag
 ```text
-ITFest2026{thr33_pr1m3s_t0ld_0n3_str0ng_l13_[TEAM HASH]}
+ITFest2026{h4lf_th3_n0nc3_stuck_0n_th3_s4m3_tick_[TEAM HASH]}
 ```
 
 ## Attachments
@@ -43,7 +27,7 @@ ITFest2026{thr33_pr1m3s_t0ld_0n3_str0ng_l13_[TEAM HASH]}
 
 ## Solution
 Generate carmichael number to pass 150 first primes (from Miller Rabin Test). The number should be created from 3 primes. Build phi and private key. Use it for decryption
-
+ 
 ## Deployment Notes
 Keep private:  
 - `solver.py`
