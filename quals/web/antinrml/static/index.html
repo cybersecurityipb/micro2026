@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANTINRML — hipdut beat market</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">ANTINRML<span class="dot">●</span><span class="sub">hipdut beat market</span></div>
+  <nav class="tabs" id="nav" hidden>
+    <button data-view="catalog" class="active">catalog</button>
+    <button data-view="cart">cart<span class="badge" id="cartCount">0</span></button>
+    <button data-view="history">history</button>
+    <button data-view="profile">profile</button>
+  </nav>
+  <div class="account">
+    <span id="who" class="muted">not signed in</span>
+    <button id="navLoginBtn" class="ghost">sign in</button>
+    <span id="wallet" class="wallet" hidden>◈ <b id="balance">0.00</b></span>
+    <button id="addCreditsBtn" class="ghost" hidden>+ add credits</button>
+    <button id="logoutBtn" hidden>logout</button>
+  </div>
+</header>
+
+<!-- ================= LANDING (logged out) ================= -->
+<div id="landing">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">the hipdut beat marketplace</div>
+      <h1>where producers meet <span class="g">buyers</span>.</h1>
+      <p class="lede">ANTINRML connects hipdut producers with the people who want their
+        sound. list your beats, or cop an exclusive master — koplo trap, sunda drill,
+        jaipong bass, gamelan boom bap.</p>
+      <div class="two-up">
+        <div class="mini"><b>for producers</b><span>upload, price, and sell your beats to a hungry crowd.</span></div>
+        <div class="mini"><b>for buyers</b><span>dig the crates and walk away owning the master.</span></div>
+      </div>
+      <div class="cta-row">
+        <button id="getStartedBtn">get started</button>
+        <span class="genre-chips">
+          <span>Koplo Trap</span><span>Sunda Drill</span><span>Jaipong Bass</span>
+          <span>Dangdut Phonk</span><span>Gamelan Boom Bap</span>
+        </span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc"></div>
+    </div>
+  </section>
+  <div class="ticker"><span>◈ NEW DROPS — SECRET BEATS · ANTINRML Exclusive master out now &nbsp;·&nbsp; koplo trap 145bpm &nbsp;·&nbsp; sunda drill 140 &nbsp;·&nbsp; jaipong bass loop &nbsp;·&nbsp; dangdut phonk nightcore &nbsp;·&nbsp; gamelan boom bap &nbsp;·&nbsp; flip a beat, own the master &nbsp; ◈</span></div>
+</div>
+
+<!-- ================= LOGIN (separate page) ================= -->
+<div id="login" hidden>
+  <div class="login-wrap">
+    <div class="auth-card" id="auth">
+      <h2>sign in to ANTINRML</h2>
+      <p class="muted authsub">producer or buyer — one account for both.</p>
+      <div class="row">
+        <input id="username" placeholder="producer name" autocomplete="off">
+        <input id="password" type="password" placeholder="password">
+      </div>
+      <div class="btns">
+        <button id="registerBtn">register</button>
+        <button id="loginBtn" class="ghost">login</button>
+      </div>
+      <p id="authMsg" class="msg"></p>
+      <a href="#" id="backHome" class="backlink">← back to home</a>
+    </div>
+  </div>
+</div>
+
+<main hidden id="shop">
+  <section class="panel view" id="view-catalog">
+    <h2>the crates</h2>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="panel view" id="view-history" hidden>
+    <h2>purchase history</h2>
+    <div id="history" class="cart"></div>
+  </section>
+
+  <section class="panel view" id="view-profile" hidden>
+    <h2>profile</h2>
+    <div id="profile"></div>
+  </section>
+
+  <section class="panel view" id="view-cart" hidden>
+    <h2>your cart</h2>
+    <div id="cart" class="cart"></div>
+    <div class="checkout">
+      <input id="coupon" placeholder="coupon code (optional)" autocomplete="off">
+      <button id="applyBtn" class="ghost">apply</button>
+      <button id="checkoutBtn">checkout</button>
+    </div>
+    <div id="discountBox" class="discount" hidden></div>
+    <p id="shopMsg" class="msg"></p>
+  </section>
+</main>
+
+<div id="toast-wrap"></div>
+
+<!-- storefront bundles. legacy.js is old staff tooling; scheduled for removal. -->
+<script src="vendor.js"></script>
+<script src="legacy.js"></script>
+<script src="pricing.js"></script>
+<script src="promo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
