@@ -13,7 +13,7 @@ An elf, realizing your high potential, decided to lead you to a magic chest with
 
 But, to gain the key, a strange rule exists. Adventurer needs to visit places in the right order. 
 
-Most adventurers failed because they didn't pay attention for the clues throughout the journey. But one day, a group led by Rubillion Charis found the clues and made the right order. Unfortunately, they died before reaching the chest. Something seemed to attack them while they were sleeping at the forest near the temple, and Rubillion's journal was found near her body.
+Most adventurers failed because they didn't pay attention for the clues throughout the journey. But one day, a group led by Rubillion Charis found the clues and made the right order. Unfortunately, they died before reaching the chest. Something seemed to attack them while they were sleeping at the forest near a temple, and Rubillion's journal was found near her body.
 
 In order to acquire the magic key, the elf gave you some relics: 
 
