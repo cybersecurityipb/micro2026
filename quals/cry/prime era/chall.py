@@ -1,79 +1,130 @@
-FLAG = 'ITFest26{????????????????????????????????????}'
+#!/usr/bin/env python3
 
-def generate(n):
-    basis = [True] * n
-    for i in range(3, int(n**0.5)+1, 2):
-        if basis[i]:
-            basis[i*i::2*i] = [False]*((n-i*i-1)//(2*i)+1)
-    return [2] + [i for i in range(3, n, 2) if basis[i]]
+from Crypto.Util.number import isPrime
+import json
+import math
+import os
+import sys
 
-def fermats_nighmare(n, b):
-    basis = generate_basis(b)
-    if n == 2 or n == 3:
+with open("flag.txt","rb") as f:
+    FLAG = f.read().rstrip()
+
+MIN_BITS = 3700
+MAX_BITS = 4096
+
+def send(data):
+    print(json.dumps(data), flush=True)
+
+def get_primes(count):
+    primes = []
+    number = 2
+
+    while len(primes) < count:
+        if all(number % p != 0 for p in primes if p * p <= number):
+            primes.append(number)
+
+        number = 3 if number == 2 else number + 2
+
+    return primes
+
+def miller_rabin(n, base):
+    if n < 2 or n % 2 == 0:
+        return n == 2
+
+    d = n - 1
+    s = 0
+
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+
+    x = pow(base, d, n)
+
+    if x == 1 or x == n - 1:
         return True
 
-    if n % 2 == 0:
-        return False
+    for _ in range(s - 1):
+        x = pow(x, 2, n)
 
-    r, s = 0, n - 1
-    while s % 2 == 0:
-        r += 1
-        s //= 2
-    for b in basis:
-        x = pow(b, s, n)
-        if x == 1 or x == n - 1:
-            continue
-        for _ in range(r - 1):
-            x = pow(x, 2, n)
-            if x == n - 1:
-                break
-        else:
-            return False
-    return True
+        if x == n - 1:
+            return True
 
-def durr_little_window(a, p):
-    if p < 1 or a < 1:
-        return "[*] Error: No no ya."
-    if p.bit_length() <= 512:
-        return "[*] Error: Try bigger bruh."
-    if p.bit_length() > 1024:
-        return "[*] Error: Try smaller bruh."
-    if not miller_rabin(p, 100):
-        return "[*] Error: Nope, try again."
-    if p < a:
-        return "[*] Error: Nice Try."
-    x = pow(a, p-1, p)
-    return f"[*] Success: Cool, now here's your byte flag: {FLAG[:x]}"
+    return False
 
 
-class Challenge():
-    def __init__(self):
-        self.before_input = "Oh Mr. Darcy, send me your primes!\n"
+def parse_number(value, name):
+    text = str(value)
 
-    def challenge(self, your_input):
-        if not 'prime' in your_input or not 'base' in your_input:
-            return {"error": "Please send a prime and a base to the server."}
+    if not text.isascii() or not text.isdigit():
+        raise ValueError(f"{name} must be a positive decimal integer")
 
-        p = your_input['prime']
-        a = your_input['base']
-        return {"Response": durr_little_window(a, p)}
+    if len(text) > len(str(1 << MAX_BITS)):
+        raise ValueError(f"{name} is too large")
+
+    return int(text)
 
 
-if __name__ == "__main__":
-    challenge = Challenge()
+def main():
+    print(f"Hi, welcome to ITFest 2026")
+    print(f"goodluck create your own RSA")
 
-    print(challenge.before_input)
+    e = 65537   
+    bases = get_primes(150)
+    message = int.from_bytes(FLAG, "big")
+
+    line = sys.stdin.readline()
+
+    if not line:
+        send({"status": "error", "error": "no submission received"})
+        return
 
     try:
-        p = int(input("prime: "))
-        a = int(input("base: "))
-    except ValueError:
-        print("Prime dan base harus berupa bilangan bulat.")
-        raise SystemExit(1)
+        data = json.loads(line)
 
-    result = challenge.challenge({
-        "prime": p,
-        "base": a
-    })
+        if not isinstance(data, dict):
+            raise ValueError("submission must be a JSON object")
 
-    print(result)
+        n = parse_number(data.get("n"), "n")
+        raw_factors = data.get("factors")
+
+        if not isinstance(raw_factors, list) or len(raw_factors) != 3:
+            raise ValueError("factors must contain exactly three integers")
+
+        factors = [
+            parse_number(value, f"factors[{i}]")
+            for i, value in enumerate(raw_factors)
+        ]
+
+        if not MIN_BITS <= n.bit_length() <= MAX_BITS:
+            raise ValueError(f"n must be between {MIN_BITS} and {MAX_BITS} bits")
+        if n % 2 == 0:
+            raise ValueError("n must be odd")
+        if len(set(factors)) != 3 or min(factors) <= 1:
+            raise ValueError("factors must be distinct and greater than one")
+        if math.prod(factors) != n:
+            raise ValueError("factors do not multiply to n")
+        if not all(isPrime(factors) for factors in factors):
+            raise ValueError("all factors must be prime")
+        if not all(miller_rabin(n, base) for base in bases):
+            raise ValueError("n failed Miller-Rabin")
+
+        lambda_n = math.lcm(*(factor - 1 for factor in factors))
+
+        if math.gcd(e, lambda_n) != 1:
+            raise ValueError("e is not invertible modulo lambda")
+
+        if message >= n:
+            raise ValueError("n is too small for the flag")
+
+        send({
+            "status": "ok",
+            "n": n,
+            "e": e,
+            "c": pow(message, e, n),
+        })  
+
+    except (ValueError, TypeError) as error:
+        send({"status": "error", "error": str(error)})
+
+if __name__ == "__main__":
+    main()
