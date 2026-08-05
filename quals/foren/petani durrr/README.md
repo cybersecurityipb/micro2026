@@ -4,6 +4,15 @@
 Bang durrr ingin menjadi petani modern, jadi dia ingin membuat hydroponic dirumahnya. Ia belajar sistem hydroponic menggunakan handphonenya. Tetapi ada apa dengan handphone bang durrr ini?
 
 ---
+## Files Provided
+
+| File           | Description    |
+| -----------    | -------------- |
+| `challenge.7z` | Artefact Foren |
+
+`https://drive.google.com/file/d/1ZbqX-A9k0_iT1GYJbNVmdXDNbLHUOcqR/view?usp=sharing`
+
+---
 
 ## Flag
 
