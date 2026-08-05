@@ -1,0 +1,28 @@
+services:
+  shadow-office:
+    build:
+      context: .
+    environment:
+      # Local-only default. GZCTF supplies this variable automatically
+      # when a per-team instance is started.
+      GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{local_dynamic_flag}}"
+    ports:
+      - "1337:3000"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+      - /app/data:size=8m,mode=1777,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Needed only during entrypoint startup to drop from root to the
+    # unprivileged shadowoffice user.
+    cap_add:
+      - SETUID
+      - SETGID
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 1.0

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Northbridge Holdings Portal</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand-lockup">
+    <span class="brand-mark">NB</span>
+    <span class="brand-name">Northbridge<span class="sub">Employee Portal</span></span>
+  </div>
+
+  <div class="topbar-search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="search" placeholder="Search people, announcements…" onkeydown="if(event.key==='Enter'){window.location.href='/search.html?q='+encodeURIComponent(this.value)}" />
+  </div>
+
+  <div class="topbar-right">
+    <button class="icon-btn" title="Notifications" aria-label="Notifications">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="dot"></span>
+    </button>
+    <div class="user-menu" id="user-menu-trigger" title="Sign out">
+      <span data-user-avatar></span>
+      <span class="user-menu-text">
+        <span class="name" data-user-name>—</span>
+        <span class="dept" data-user-dept>—</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="rail">
+    <nav>
+      <a href="/dashboard.html" class="active">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a href="/profile.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        Profile
+      </a>
+      <a href="/announcements.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M7 13v5a2 2 0 0 0 2 2h1"/></svg>
+        Announcements
+      </a>
+      <a href="/search.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Employee Search
+      </a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <h1 id="welcome-title">Welcome back</h1>
+    <p class="subhead">Here's what's happening at Northbridge Holdings today.</p>
+
+    <div class="card">
+      <div class="card-row">
+        <span data-profile-avatar></span>
+        <div style="flex:1;">
+          <h2 id="profile-name">—</h2>
+          <div class="meta" id="profile-meta">
+            <span class="skeleton skel-line" style="width:220px; display:inline-block;"></span>
+          </div>
+          <p id="profile-bio" style="margin:0; color:var(--ink-soft);"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Latest announcement</h2>
+      <div class="meta" id="latest-meta">
+        <span class="skeleton skel-line" style="width:160px; display:inline-block;"></span>
+      </div>
+      <p id="latest-body" style="margin:0; color:var(--ink-soft);"></p>
+      <p class="hint"><a href="/announcements.html">View all announcements →</a></p>
+    </div>
+  </main>
+</div>
+
+<script src="/js/app-core.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
