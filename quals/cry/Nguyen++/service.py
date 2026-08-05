@@ -25,7 +25,7 @@ with open(INSTANCE_PATH) as f:
 def encrypt_flag():
     flag = os.environ.get(
         "GZCTF_FLAG",
-        "ITFest26{nguY3n1us_st3Rn1us_p1us_p1us_4rch1v3_local}",
+        "ITFest26{local_dynamic_flag}",
     ).encode()
     key = hashlib.sha256(str(instance["target_x"]).encode()).digest()[:16]
     cipher = AES.new(key, AES.MODE_CBC, b"\0" * 16)
