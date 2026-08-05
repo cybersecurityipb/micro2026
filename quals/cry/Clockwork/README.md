@@ -1,12 +1,14 @@
 # Clockwork
 
-## Description
+## Author
+`Kae`
 
+## Description
 Every signature is unique, but the backup signer keeps the same rhythm after boot. Help me study these samples, separate the noise, and recover something.
 
 ## Release
-
 - chall.py
 
 ## Flag
 `ITFest2026{h4lf_th3_n0nc3_stuck_0n_th3_s4m3_tick}`
+
