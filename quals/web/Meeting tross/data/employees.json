@@ -1,0 +1,111 @@
+[
+  {
+    "employee_id": "EMP001",
+    "username": "m.webb",
+    "name": "Marcus Webb",
+    "email": "m.webb@northbridge-holdings.com",
+    "department": "executive",
+    "role": "ceo",
+    "position": "Chief Executive Officer",
+    "phone": "+1 (212) 555-0101",
+    "bio": "Leading Northbridge Holdings since 2014. Focused on long-term portfolio growth.",
+    "flag": "ITFest26{busin3ss_l0g1c_b34ts_jwt_4lg0_every_t1me}",
+    "password_hash": "$2a$10$0Ds.nNRodLg2TcFkEpXEb.vnKvecuQjXpOEGcBWGxov7BYAVOyWGm"
+  },
+  {
+    "employee_id": "EMP002",
+    "username": "d.cross",
+    "name": "Diana Cross",
+    "email": "d.cross@northbridge-holdings.com",
+    "department": "executive",
+    "role": "coo",
+    "position": "Chief Operating Officer",
+    "phone": "+1 (212) 555-0102",
+    "bio": "Oversees day-to-day operations across all business units.",
+    "password_hash": "$2a$10$fKvadDwam847nFiIPy2nbOucMgdhwoNVrq6D4MaYgtyF7WbTFAp2q"
+  },
+  {
+    "employee_id": "EMP010",
+    "username": "r.ortiz",
+    "name": "Rafael Ortiz",
+    "email": "r.ortiz@northbridge-holdings.com",
+    "department": "it",
+    "role": "admin",
+    "position": "IT Systems Administrator",
+    "phone": "+1 (212) 555-0110",
+    "bio": "Keeps the lights on. Owns the internal API gateway and SSO.",
+    "password_hash": "$2a$10$EvRaFVcdqqFyaXfsbmfKOOVNVYZqedtvqZbBRHCwakuRdIjlnU/4m"
+  },
+  {
+    "employee_id": "EMP015",
+    "username": "s.patel",
+    "name": "Sana Patel",
+    "email": "s.patel@northbridge-holdings.com",
+    "department": "hr",
+    "role": "manager",
+    "position": "HR Manager",
+    "phone": "+1 (212) 555-0115",
+    "bio": "Handles onboarding, benefits, and internal policy.",
+    "password_hash": "$2a$10$Wo/i21QnqFvlXalCXUCDTulAWDJwm3n5ws8BColKwK5dO80hBiOYe"
+  },
+  {
+    "employee_id": "EMP022",
+    "username": "j.kim",
+    "name": "Jihun Kim",
+    "email": "j.kim@northbridge-holdings.com",
+    "department": "engineering",
+    "role": "lead",
+    "position": "Engineering Team Lead",
+    "phone": "+1 (212) 555-0122",
+    "bio": "Leads the platform team. Shipped the API v2 migration.",
+    "password_hash": "$2a$10$RzHnKsXMmltJKY/LftRique5XL8TsOHlIwZcLOU0g.okuatz2exTa"
+  },
+  {
+    "employee_id": "EMP031",
+    "username": "l.nguyen",
+    "name": "Linh Nguyen",
+    "email": "l.nguyen@northbridge-holdings.com",
+    "department": "finance",
+    "role": "analyst",
+    "position": "Financial Analyst",
+    "phone": "+1 (212) 555-0131",
+    "bio": "Quarterly reporting and budget forecasting.",
+    "password_hash": "$2a$10$q.UbFHlm3.3Ax5Zu4n6Kne5F0RKRVVAYEsV8JWQ4nWnD5pXKzKxiW"
+  },
+  {
+    "employee_id": "EMP040",
+    "username": "t.brown",
+    "name": "Tessa Brown",
+    "email": "t.brown@northbridge-holdings.com",
+    "department": "marketing",
+    "role": "employee",
+    "position": "Marketing Specialist",
+    "phone": "+1 (212) 555-0140",
+    "bio": "Runs the company newsletter and brand campaigns.",
+    "password_hash": "$2a$10$aQvvLw8WPSxUFZrm5inEiOa7sz0aItd9dthdTGJwLCdnZi5gtoTl."
+  },
+  {
+    "employee_id": "EMP045",
+    "username": "intern_alex",
+    "name": "Alex Santoso",
+    "email": "intern_alex@northbridge-holdings.com",
+    "department": "operations",
+    "role": "intern",
+    "position": "Operations Intern",
+    "phone": "+1 (212) 555-0145",
+    "bio": "New here! Still learning where everything is.",
+    "password_hash": "$2a$10$eBFLhpWIE3uhsN8KZTKR0Opsy83..y/NE7zFLLl6eZk41IcInag1a"
+  },
+  {
+    "employee_id": "EMP050",
+    "username": "k.oconnor",
+    "name": "Kevin O'Connor",
+    "email": "k.oconnor@northbridge-holdings.com",
+    "department": "sales",
+    "role": "employee",
+    "position": "Account Executive",
+    "phone": "+1 (212) 555-0150",
+    "bio": "East coast accounts. On the road most weeks.",
+    "password_hash": "$2a$10$2Rbpi5F368fDYEfezI8rO.UkEbYu8v/PtwQR7G/1RLEJNCX/G6XdW"
+  }
+]
