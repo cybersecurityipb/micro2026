@@ -18,7 +18,7 @@ RSA? EC? RSA & EC? Good old days.
 
 ## Flag
 ```text
-ITFest26{nguY3n1us_st3Rn1us_p1us_p1us_4rch1v3_<dynamic>}
+ITFest26{nguY3n1us_st3Rn1us_p1us_p1us_4rch1v3_[TEAM_HASH]}
 ```
 
 ## Attachments

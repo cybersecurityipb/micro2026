@@ -23,6 +23,4 @@ RUN chmod +x /home/ctf/run.sh /docker-entrypoint.sh && \
 
 USER ctf
 
-EXPOSE 1337
-
 CMD ["/docker-entrypoint.sh"]

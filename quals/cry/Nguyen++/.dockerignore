@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!requirements.txt
+!service.py
+!private/
+!private/instance.json
+!docker-entrypoint.sh

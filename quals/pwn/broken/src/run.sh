@@ -6,8 +6,9 @@ set -euo pipefail
 # Validate environment
 # ---------------------------------------------------------------------------
 
-if [ -z "${GZCTF_FLAG:-}" ]; then
-    echo "error: GZCTF_FLAG is empty or was not injected" >&2
+FLAG_PATH="/tmp/.broken-flag"
+if [ ! -s "$FLAG_PATH" ]; then
+    echo "error: dynamic flag file is unavailable" >&2
     exit 1
 fi
 
@@ -35,7 +36,7 @@ cd rootfs
 
 gzip -dc ../initramfs.cpio.gz | cpio -idm --quiet 2>/dev/null
 
-printf "%s" "$GZCTF_FLAG" > flag
+cat "$FLAG_PATH" > flag
 
 # Rebuild the initramfs while preserving the desired ownership and permissions
 # for /flag.
@@ -50,8 +51,6 @@ fakeroot sh -c '
 
 cd ..
 rm -rf rootfs
-
-unset GZCTF_FLAG
 
 # ---------------------------------------------------------------------------
 # Launch QEMU

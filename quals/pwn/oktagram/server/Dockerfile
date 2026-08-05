@@ -20,8 +20,6 @@ RUN chown -R root:root /home/oktagram \
     && chmod 0555 /usr/local/bin/docker-entrypoint.sh \
     && ln -s /tmp/.oktagram-flag /flag.txt
 
-EXPOSE 1337
-
 # The entrypoint must start as root so it can materialize GZCTF_FLAG as
 # /flag.txt. It drops permanently to the unprivileged challenge user before
 # running this command.

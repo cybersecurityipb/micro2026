@@ -5,8 +5,15 @@ services:
       GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{local_dynamic_flag}}"
     ports:
       - "5000:5000"
-    command:
-      - socat
-      - TCP-LISTEN:5000,reuseaddr,fork
-      - EXEC:timeout 120 python3 service.py,stderr
+    init: true
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=4m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 32
+    mem_limit: 256m
+    cpus: 1.0

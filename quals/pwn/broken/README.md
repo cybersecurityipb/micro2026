@@ -15,5 +15,5 @@ Why would a userspace challenge come with a kernel image?
 
 ## Flag
 ```
-ITFest26{thank_you_so_much_for_the_gifts_ILY_mom_<3_[TEAM_HASH]}
+ITFest26{thank_you_so_much_for_the_gifts_ILY_mom_lt3_[TEAM_HASH]}
 ```

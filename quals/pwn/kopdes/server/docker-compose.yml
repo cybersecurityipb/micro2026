@@ -20,3 +20,15 @@ services:
       - GZCTF_FLAG=${GZCTF_FLAG:-flag{local_test_compose}}
     ports:
       - "9999:9999"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=2m,mode=1777
+      - /home/ctfuser:size=2m,mode=0700,uid=10001,gid=10001
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 32
+    mem_limit: 128m
+    cpus: 0.5

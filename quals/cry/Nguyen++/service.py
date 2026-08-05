@@ -8,6 +8,7 @@ from Crypto.Util.Padding import pad
 
 
 INSTANCE_PATH = os.environ.get("INSTANCE_PATH", "instance.json")
+FLAG_PATH = os.environ.get("FLAG_PATH", "/tmp/.nguyen-flag")
 
 
 def send(s):
@@ -18,15 +19,22 @@ def bytes_to_long(data):
     return int.from_bytes(data, "big")
 
 
+def read_limited(prompt, max_chars):
+    value = input(prompt).strip()
+    if not value or len(value) > max_chars:
+        raise ValueError("invalid input length")
+    return value
+
+
 with open(INSTANCE_PATH) as f:
     instance = json.load(f)
 
 
 def encrypt_flag():
-    flag = os.environ.get(
-        "GZCTF_FLAG",
-        "ITFest26{local_dynamic_flag}",
-    ).encode()
+    with open(FLAG_PATH, "rb") as flag_file:
+        flag = flag_file.read(257)
+    if not flag or len(flag) > 256:
+        raise RuntimeError("dynamic flag is unavailable")
     key = hashlib.sha256(str(instance["target_x"]).encode()).digest()[:16]
     cipher = AES.new(key, AES.MODE_CBC, b"\0" * 16)
     return cipher.encrypt(pad(flag, 16))
@@ -43,9 +51,12 @@ def unlock_archive():
     send(f"Magic: {magic.hex()}\n")
     send("Could you use it to do encryption as hash?\n")
 
-    n = int(input("N:> "))
-    e = int(input("E:> "))
-    data = bytes.fromhex(input("data:> "))
+    n = int(read_limited("N:> ", 1230))
+    e = int(read_limited("E:> ", 1230))
+    data = bytes.fromhex(read_limited("data:> ", 1024))
+
+    if n <= 0 or e < 0 or not data:
+        return False
 
     h = bytes_to_long(hashlib.sha384(data).digest())
     m = bytes_to_long(data)

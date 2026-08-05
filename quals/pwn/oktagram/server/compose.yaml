@@ -4,7 +4,7 @@ services:
       context: .
     environment:
       # Local-only default. GZCTF supplies this variable automatically.
-      GZCTF_FLAG: "${GZCTF_FLAG:-ITFEST{local_dynamic_flag}}"
+      GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{oktagram_local_dynamic_flag}}"
     ports:
       - "1337:1337"
     init: true

@@ -1,3 +1,15 @@
 #!/bin/sh
+set -eu
 
-exec socat TCP-LISTEN:1337,reuseaddr,fork EXEC:"/home/ctf/run.sh",pty,raw,echo=0,stderr
+if [ -z "${GZCTF_FLAG:-}" ]; then
+    echo "error: GZCTF_FLAG is empty or was not injected" >&2
+    exit 1
+fi
+
+umask 077
+printf '%s' "$GZCTF_FLAG" > /tmp/.broken-flag
+unset GZCTF_FLAG
+
+exec socat \
+    TCP-LISTEN:1337,reuseaddr,fork,max-children=1 \
+    EXEC:"/home/ctf/run.sh",pty,raw,echo=0,stderr
