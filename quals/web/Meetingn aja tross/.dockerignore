@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+compose.yaml
+docker-compose.yml
+credentials.txt
+README.MD
+DEPLOY-GZCTF.md
+VALIDATION.md
+solver
+node_modules
+npm-debug.log*
+data
+*.zip
+*.tar
+*.tar.gz

@@ -2,7 +2,7 @@
 # Stage 1: install dependencies (kept separate so the final image
 # never contains npm's cache, devDependencies, or build tooling)
 ####################################################################
-FROM node:18-alpine AS deps
+FROM node:22-alpine AS deps
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -11,12 +11,12 @@ RUN npm ci --omit=dev --no-audit --no-fund
 ####################################################################
 # Stage 2: runtime image
 ####################################################################
-FROM node:18-alpine
+FROM node:22-alpine
 
-# util-linux provides setpriv (drop root -> unprivileged user in entrypoint)
-RUN apk add --no-cache util-linux \
-    && addgroup -S -g 10001 shadowoffice \
+RUN addgroup -S -g 10001 shadowoffice \
     && adduser  -S -D -H -u 10001 -G shadowoffice -s /sbin/nologin shadowoffice
+
+ENV NODE_ENV=production
 
 WORKDIR /app
 
@@ -39,9 +39,12 @@ RUN chmod 0555 /usr/local/bin/docker-entrypoint.sh
 
 EXPOSE 3000
 
-# Entrypoint must start as root only to: (1) materialize GZCTF_FLAG into
-# the FLAG env var, (2) generate a random per-instance JWT_SECRET, and
-# (3) fix ownership of the writable /app/data tmpfs mount. It then drops
-# permanently to the unprivileged `shadowoffice` user before exec'ing CMD.
+USER 10001:10001
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=5 \
+    CMD node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+
+# Materialize the GZCTF flag before Node starts, without retaining the flag in
+# the application process environment.
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["sh", "-c", "node src/seed.js && exec node server.js"]

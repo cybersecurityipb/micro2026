@@ -35,7 +35,7 @@ router.post('/profile/update', requireAuth, (req, res) => {
   const patch = {};
 
   Object.keys(body).forEach((key) => {
-    if (!V1_BLOCKED_FIELDS.includes(key) && key in user) {
+    if (!V1_BLOCKED_FIELDS.includes(key) && Object.hasOwn(user, key)) {
       patch[key] = body[key];
     }
   });

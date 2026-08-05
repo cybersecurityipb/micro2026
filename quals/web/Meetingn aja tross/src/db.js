@@ -27,7 +27,9 @@ function findById(employeeId) {
 function updateById(employeeId, patch) {
   const user = findById(employeeId);
   if (!user) return null;
-  Object.assign(user, patch);
+  Object.keys(patch).forEach((key) => {
+    if (Object.hasOwn(user, key)) user[key] = patch[key];
+  });
   return user;
 }
 
