@@ -10,8 +10,8 @@ Cryptography
 Really? I can create my own RSA?
 
 ## Hint
-1. There are some composit numbers that can pass prime test
-2. Learn Francois Arnault construction
+1. Some composite numbers can pass probabilistic prime test.
+2. Learn Francois Arnault's construction.
 
 ## Flag
 ```text
