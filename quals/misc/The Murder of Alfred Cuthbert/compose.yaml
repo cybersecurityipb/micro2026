@@ -1,0 +1,20 @@
+name: alfred-cuthbert-oracle
+
+services:
+  oracle:
+    build:
+      context: .
+    image: micro2026-alfred-cuthbert:test
+    ports:
+      - "127.0.0.1:31337:1337"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.50
+    restart: unless-stopped
