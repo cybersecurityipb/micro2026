@@ -2,7 +2,7 @@ services:
   nguyenpp:
     build: .
     environment:
-      GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{nguY3n1us_st3Rn1us_p1us_p1us_4rch1v3_local}}"
+      GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{local_dynamic_flag}}"
     ports:
       - "5000:5000"
     command:
