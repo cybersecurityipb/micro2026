@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+*.zip
+*.tar
+*.tar.gz
+flag.txt
+solver.py
+arnault.py
+README*
+compose.yaml
+private/
+player/
+__pycache__/
+*.py[cod]

@@ -6,11 +6,12 @@ import math
 import os
 import sys
 
-with open("flag.txt","rb") as f:
+with open("/tmp/.prime-era-flag", "rb") as f:
     FLAG = f.read().rstrip()
 
 MIN_BITS = 3700
 MAX_BITS = 4096
+MAX_INPUT_BYTES = 32 * 1024
 
 def send(data):
     print(json.dumps(data), flush=True)
@@ -72,10 +73,14 @@ def main():
     bases = get_primes(150)
     message = int.from_bytes(FLAG, "big")
 
-    line = sys.stdin.readline()
+    line = sys.stdin.buffer.readline(MAX_INPUT_BYTES + 1)
 
     if not line:
         send({"status": "error", "error": "no submission received"})
+        return
+
+    if len(line) > MAX_INPUT_BYTES:
+        send({"status": "error", "error": "submission is too large"})
         return
 
     try:

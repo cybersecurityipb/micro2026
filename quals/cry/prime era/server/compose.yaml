@@ -1,0 +1,22 @@
+name: micro2026-prime-era
+
+services:
+  challenge:
+    build:
+      context: .
+    image: micro2026-prime-era:test
+    environment:
+      GZCTF_FLAG: ITFest2026{prime_era_local_test_TestTeamHash}
+    ports:
+      - "127.0.0.1:31338:1337"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=4m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 48
+    mem_limit: 256m
+    cpus: 1.00
+    restart: unless-stopped
