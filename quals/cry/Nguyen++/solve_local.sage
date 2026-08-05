@@ -76,7 +76,7 @@ def collect_service_output():
     here = os.path.dirname(os.path.abspath(__file__))
     env = os.environ.copy()
     env["INSTANCE_PATH"] = "private/instance.json"
-    io = process(["python3", "service.py"], cwd=here, env=env, level="debug")
+    io = remote("chall.itfestmicroipb.web.id", 30265)
 
     io.sendlineafter(b"> ", b"1")
     io.recvuntil(b"gift = ")
@@ -247,7 +247,7 @@ def solve_point_combination(public_points, byte_rows, target_coeffs):
 
 
 def decrypt_flag(flagct, target_point):
-    key = hashlib.sha256(str(target_point.xy()[0]).encode()).digest()[:16]
+    key = hashlib.sha256(str(target_point[0]).encode()).digest()[:16]
     cipher = AES.new(key, AES.MODE_CBC, b"\0" * 16)
     return unpad(cipher.decrypt(flagct), 16)
 
