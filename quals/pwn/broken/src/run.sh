@@ -2,59 +2,40 @@
 
 set -euo pipefail
 
-# ---------------------------------------------------------------------------
-# Validate environment
-# ---------------------------------------------------------------------------
-
 FLAG_PATH="/tmp/.broken-flag"
+
 if [ ! -s "$FLAG_PATH" ]; then
     echo "error: dynamic flag file is unavailable" >&2
     exit 1
 fi
 
-# Switch to the challenge directory.
 cd "$(dirname "$0")"
-
-# ---------------------------------------------------------------------------
-# Create a temporary working directory
-# ---------------------------------------------------------------------------
 
 TMP_DIR="$(mktemp -d /tmp/qemu_env_XXXXXX)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-cp bzImage "$TMP_DIR/"
-cp initramfs.cpio.gz "$TMP_DIR/"
+cp bzImage "$TMP_DIR/bzImage"
 
-cd "$TMP_DIR"
+# Jangan extract/repack initramfs asli karena akan merusak metadata,
+# permission executable, device nodes, dan SUID binary.
+cp initramfs.cpio.gz "$TMP_DIR/initramfs_patched.cpio.gz"
 
-# ---------------------------------------------------------------------------
-# Patch the dynamic flag into the initramfs
-# ---------------------------------------------------------------------------
+mkdir "$TMP_DIR/overlay"
+cat "$FLAG_PATH" > "$TMP_DIR/overlay/flag"
 
-mkdir rootfs
-cd rootfs
+# Tambahkan hanya /flag sebagai overlay cpio kedua.
+(
+    cd "$TMP_DIR/overlay"
 
-gzip -dc ../initramfs.cpio.gz | cpio -idm --quiet 2>/dev/null
+    fakeroot sh -c '
+        chown 0:0 flag
+        chmod 0400 flag
 
-cat "$FLAG_PATH" > flag
-
-# Rebuild the initramfs while preserving the desired ownership and permissions
-# for /flag.
-fakeroot sh -c '
-    chown 0:0 flag
-    chmod 400 flag
-
-    find . -print0 \
-        | cpio --null -ov --format=newc 2>/dev/null \
-        | gzip -9 > ../initramfs_patched.cpio.gz
-'
-
-cd ..
-rm -rf rootfs
-
-# ---------------------------------------------------------------------------
-# Launch QEMU
-# ---------------------------------------------------------------------------
+        printf "flag\0" \
+            | cpio --null --create --format=newc --quiet \
+            | gzip -9 >> ../initramfs_patched.cpio.gz
+    '
+)
 
 exec timeout --foreground 120 /usr/bin/qemu-system-x86_64 \
     -cpu qemu64 \
@@ -63,6 +44,6 @@ exec timeout --foreground 120 /usr/bin/qemu-system-x86_64 \
     -nographic \
     -monitor /dev/null \
     -no-reboot \
-    -kernel bzImage \
-    -initrd initramfs_patched.cpio.gz \
+    -kernel "$TMP_DIR/bzImage" \
+    -initrd "$TMP_DIR/initramfs_patched.cpio.gz" \
     -append "console=ttyS0 quiet loglevel=3 panic=1"
