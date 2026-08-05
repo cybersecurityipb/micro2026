@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ITFest26 - Baby Portal Login</title>
+    <style>
+        body {
+            font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #1e293b;
+            padding: 2rem 2.5rem;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        h1 { font-size: 1.25rem; margin-bottom: .25rem; }
+        p.sub { color: #94a3b8; font-size: .85rem; margin-top: 0; margin-bottom: 1.5rem; }
+        label { font-size: .8rem; color: #94a3b8; display: block; margin-bottom: .25rem; }
+        input {
+            width: 100%;
+            padding: .6rem .7rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #e2e8f0;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: .65rem;
+            border-radius: 6px;
+            border: none;
+            background: #6366f1;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #4f46e5; }
+        .error {
+            background: #7f1d1d;
+            color: #fecaca;
+            padding: .5rem .75rem;
+            border-radius: 6px;
+            font-size: .85rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>ITFest26 Portal</h1>
+        <p class="sub">Baby Web Warm Up &mdash; Admin Panel Login</p>
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="POST" action="/login">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="off">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="off">
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

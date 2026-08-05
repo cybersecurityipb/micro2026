@@ -1,0 +1,48 @@
+{
+  "challenge": "Clockwork",
+  "curve": "secp256k1",
+  "public_key_compressed": "02be137e417d58d51f633d03032b801e5bc54c1302ed56f90e89db13e12c92063a",
+  "samples": [
+    {
+      "message": "approve request 505b8ae360166283",
+      "r": "cfc929a4d14d5c1d46cea9c56cff347146f9ca2f5ff73954157a1c7e7de79ebc",
+      "s": "10a178126fff7cb1245140e7f718dec82e8e1a4f465a091cd402fd4f6c092394",
+      "ticket": "d3e6c883"
+    },
+    {
+      "message": "approve request 5f149681ed314bac",
+      "r": "df2ef6fbb185904dfb075320685ce4b42c17eaee5ff16800fdb794ee4f5c5194",
+      "s": "819003f4ef331d798a4abc79861ba3969e3d5051f2e342a93a1702798e7b17fb",
+      "ticket": "c5e76ec8"
+    },
+    {
+      "message": "approve request 51caa2eadb32cd65",
+      "r": "199aff2f6e0f45ab7c877fe6e55b0d9f3bc54d4c16d02d4d585f907188a070a6",
+      "s": "09be0b5f093d5424db23150866b9227a1f99077a733828e659bbeefeef7cf3e2",
+      "ticket": "1ccbd0c5"
+    },
+    {
+      "message": "approve request 2264b30cb2063e90",
+      "r": "142ea470343a824801306777c224d26907ec35b66ebb63ac8db103c58b26a9d5",
+      "s": "c48a4310474538b4829032522d047de4772d3220592bebb7e62f3651261e95cd",
+      "ticket": "03627366"
+    },
+    {
+      "message": "approve request 2f9466f6d10bb995",
+      "r": "5299286998b06fbfb23ae5a66d8ed69f172bb0cf71f633fc7df9792e4c121498",
+      "s": "71f743cf076629f2a244d0b1aac280cfedbd2974f8c7fb86695182f37ef31c11",
+      "ticket": "2f7064d7"
+    },
+    {
+      "message": "approve request 8a62cfe21e6c4699",
+      "r": "23ac856c86ee2f667410ef4ae2cbd0c213e802a30a8d53b28b3a52cc440d392c",
+      "s": "3823171a0766e4bb72833cdbafd3fc8d078696127a1e4d88bf6bbb6e3f65638c",
+      "ticket": "fe650a4e"
+    }
+  ],
+  "encrypted_flag": {
+    "nonce": "826ca237637a7f6753aa849382bb1fc0",
+    "ciphertext": "70bf1075962e723815de37c85e0c0f35dfc114c5a653a42adc8cb04593a3187e2ee3094b7f6fc87d8e96783c05888f98342f19e7499b32ea0e8c235175",
+    "tag": "065331713d9d5b9706675e38b7b346b1"
+  }
+}

@@ -1,0 +1,7 @@
+services:
+  hah:
+    build: .
+    ports:
+      - "9999:9999"
+    environment:
+      - GZCTF_FLAG=ITFest26{REDACTED}

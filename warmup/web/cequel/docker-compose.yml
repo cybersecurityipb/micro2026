@@ -1,0 +1,9 @@
+services:
+  cequel:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - GZCTF_FLAG=ITFest26{REDACTED}

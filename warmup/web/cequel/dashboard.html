@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ITFest26 - Dashboard</title>
+    <style>
+        body {
+            font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #1e293b;
+            padding: 2rem 2.5rem;
+            border-radius: 12px;
+            width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        h1 { font-size: 1.25rem; margin-bottom: .25rem; }
+        p.sub { color: #94a3b8; font-size: .85rem; margin-top: 0; margin-bottom: 1.5rem; }
+        .flag {
+            background: #14532d;
+            color: #bbf7d0;
+            padding: .75rem 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            word-break: break-all;
+            margin-top: 1rem;
+        }
+        .locked {
+            background: #422006;
+            color: #fde68a;
+            padding: .75rem 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: .9rem;
+        }
+        a { color: #93c5fd; font-size: .85rem; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome, {{ username }}</h1>
+        <p class="sub">Role: {{ "admin" if is_admin else "guest" }}</p>
+
+        {% if flag %}
+        <div class="flag">{{ flag }}</div>
+        {% else %}
+        <div class="locked">Only admin can view the flag. Nice try, guest.</div>
+        {% endif %}
+
+        <p style="margin-top:1.5rem;"><a href="/logout">Logout</a></p>
+    </div>
+</body>
+</html>
