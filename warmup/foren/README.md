@@ -1,4 +1,4 @@
-# Suramadu
+# Ini kae bikin stegano, tapi asburg datang menyelamatkan karirnya
 
 ## Author
 `Kae`
@@ -7,15 +7,15 @@
 Forensic
 
 ## Description
-Apa? aku dimana? eh emang penting ya?
+scap pcap sama kecap apa bedanya bang?
 
 ## Flag
 ```text
-ITFest26{strings_are_not_encryption}  
+ITFest26{cuma_scap_biasa_kok}
 ```
 
 ## Attachments
-- `chall.jpeg`
+- `chall.pcap`
 
 ## Solution
-Literally just grep the flag
+iyah hex terus flag ajah
