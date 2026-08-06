@@ -7,7 +7,7 @@
 Reverse Engineering
 
 ## Description
-i like hope feed me something
+i like being fed with hope
 
 ## Hint
 1.
