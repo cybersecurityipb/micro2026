@@ -24,5 +24,5 @@ bang dur otw magang tapi laptopnya kena hack, gimana nyak?
 
 ## Solve Path
 
-`analsis artefak disk image' > 'cari dump proses malware' > 'ambil malware dari dumpnya' > 'cari 2 array hex 32 bit di dalam malware' > 'xor untuk dapat key' > 'buka luks dengan key' > 'dapat flag'
+`analsis artefak disk image` > `cari dump proses malware` > `ambil malware dari dumpnya` > `cari 2 array hex 32 bit di dalam malware` > `xor untuk dapat key` > `buka luks dengan key` > `dapat flag`
 
