@@ -1,5 +1,15 @@
 .git
+.gitignore
+.env
+.env.*
 *.md
 *.zip
+*.tar
+*.tar.gz
+*.7z
 __pycache__
+*.pyc
 *.db
+docker-compose.yml
+compose.yml
+compose.yaml

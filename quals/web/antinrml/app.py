@@ -11,6 +11,7 @@ from flask import Flask, request, session, jsonify, send_from_directory, g, Resp
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__, static_folder="static", static_url_path="")
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
 # Real auth = this signed session cookie. Random per-process unless pinned via
 # env, so nothing exploitable is written to source/compose.
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
@@ -23,8 +24,17 @@ app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 JWT_SECRET = (os.environ.get("JWT_SECRET") or secrets.token_hex(32)).encode()
 
 DB_PATH = os.environ.get("DB_PATH", "/tmp/antinrml.db")
+FLAG_FILE = os.environ.get("FLAG_FILE", "/tmp/.antinrml-flag")
 START_BALANCE = 50.00
-FLAG = os.environ.get("FLAG", "ITFEST{set_the_real_flag_via_the_FLAG_env}")
+
+try:
+    with open(FLAG_FILE, "r", encoding="utf-8") as flag_fp:
+        FLAG = flag_fp.read().strip()
+except OSError as exc:
+    raise RuntimeError(f"flag file is required at {FLAG_FILE}") from exc
+
+if not FLAG:
+    raise RuntimeError(f"flag file is empty at {FLAG_FILE}")
 
 # The catalog. The last one is the exclusive master that hides the flag; it is
 # deliberately priced far above the starting balance.
@@ -512,6 +522,8 @@ def backup():
 def _decoys(resp):
     resp.headers["X-Powered-By"] = "ANTINRML-Storefront/1.4.2"
     resp.headers["X-Debug"] = "off"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["Referrer-Policy"] = "same-origin"
     # Unsigned decoy cookie. The server never reads it; the real session is the
     # signed Flask cookie. Tampering tier=vip does nothing.
     if not request.cookies.get("tier"):

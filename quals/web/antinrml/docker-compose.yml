@@ -1,15 +1,23 @@
 services:
   antinrml:
     build: .
-    image: antinrml-v1:latest
+    image: antinrml-gzctf:local
     ports:
-      - "8087:5000"           # change the left side to whatever host port you want
+      - "8087:5000"
     environment:
-      # >>> SET THE REAL FLAG HERE BEFORE THE EVENT <<<
-      FLAG: "ITFEST26{7h4nk_y0u_4_buy1ng_m3_50m3_b34tz}"
-      # SECRET_KEY / JWT_SECRET are left unset on purpose: the app generates a
-      # strong random value per start (single worker keeps it consistent).
+      GZCTF_FLAG: "ITFest26{local_dynamic_flag}"
+    init: true
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777,uid=10001,gid=10001
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 0.5
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/products').read()"]
       interval: 30s
