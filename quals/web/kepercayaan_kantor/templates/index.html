@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Kantor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="logo"><span class="mark">WK</span> Web Kantor</div>
+            <nav>
+                <a href="/">Catatan</a>
+                <a href="/report">Kirim Tinjauan</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-head">
+            <h1>Buat Catatan</h1>
+            <p>Tulis catatan lalu simpan untuk melihat pratinjau.</p>
+        </div>
+
+        <div class="card">
+            <form method="GET" action="/view">
+                <div class="field">
+                    <label for="rule">Isi catatan</label>
+                    <input type="text" id="rule" name="rule" placeholder="Masukkan catatan..." required>
+                </div>
+                <div class="actions-row">
+                    <button type="submit" class="btn">Simpan &amp; Lihat</button>
+                    <a href="/report" class="btn-link">Kirim untuk ditinjau</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">Web Kantor &middot; Sistem catatan internal</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasbor Admin &mdash; Web Kantor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="logo"><span class="mark">WK</span> Web Kantor</div>
+            <nav>
+                <a href="/">Catatan</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-head">
+            <h1>Dasbor Admin</h1>
+            <p>Token otorisasi untuk aksi sensitif.</p>
+        </div>
+
+        <div class="card">
+            <!-- POST csrf=<value> ke /admin/flag untuk membuka flag -->
+            <div class="kv">csrf={{ csrf }}</div>
+            <div class="meta">
+                <a href="/">Kembali</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">Web Kantor &middot; Panel administrator</footer>
+</body>
+</html>

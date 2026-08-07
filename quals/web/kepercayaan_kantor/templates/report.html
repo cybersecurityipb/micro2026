@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirim Tinjauan &mdash; Web Kantor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="logo"><span class="mark">WK</span> Web Kantor</div>
+            <nav>
+                <a href="/">Catatan</a>
+                <a href="/report">Kirim Tinjauan</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-head">
+            <h1>Kirim untuk Ditinjau</h1>
+            <p>Tempel URL catatan yang ingin dikirim ke peninjau.</p>
+        </div>
+
+        <div class="card">
+            <form method="POST" action="/report">
+                <div class="field">
+                    <label for="url">URL catatan</label>
+                    <input type="url" id="url" name="url" placeholder="Tempel URL catatan di sini" required>
+                </div>
+                <div class="actions-row">
+                    <button type="submit" class="btn">Kirim</button>
+                    <a href="/" class="btn-link">Kembali</a>
+                </div>
+            </form>
+
+            {% if msg %}
+            <div class="notice">{{ msg }}</div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="footer">Web Kantor &middot; Sistem catatan internal</footer>
+</body>
+</html>
