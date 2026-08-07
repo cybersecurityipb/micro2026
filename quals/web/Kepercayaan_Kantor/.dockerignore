@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+flag.txt
+mobile/
+solve/
+*.apk
+*.zip
+**/__pycache__/
+**/node_modules/
+*.log
+README.md
+DEPLOY.md

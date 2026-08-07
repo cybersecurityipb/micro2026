@@ -43,13 +43,8 @@
     <footer class="footer">Web Kantor &middot; Sistem catatan internal</footer>
 
     <script>
-        // ---- Trusted Types: satu-satunya policy yang diizinkan CSP ----
         let policy;
 
-        // Decode entity HTML lebih dulu supaya penyerang tidak bisa
-        // menyelundupkan <script> / handler lewat &lt; &gt; &#xx; (menutup
-        // trik "iframe srcdoc entity" versi lama). Dilakukan tanpa sink DOM
-        // (innerHTML diblok Trusted Types), murni string.
         function decodeEntities(str) {
             return str
                 .replace(/&lt;/gi, '<')
@@ -72,7 +67,7 @@
                     safe = safe.replace(/iframe/gi, '');
                     safe = safe.replace(/srcdoc/gi, '');
                     safe = safe.replace(/javascript:/gi, '');
-                    safe = safe.replace(/on\w+\s*=/gi, '');   // strip event handler (single pass)
+                    safe = safe.replace(/on\w+\s*=/gi, '');
                     return safe;
                 }
             });
@@ -82,12 +77,9 @@
         const rawRule = params.get('rule');
         const userNote = rawRule || 'Belum ada catatan.';
 
-        // require-trusted-types-for 'script' -> innerHTML WAJIB lewat policy.
         document.getElementById('note-content').innerHTML = policy.createHTML(userNote);
 
-        // URL catatan siap-salin (pakai host internal yang diterima peninjau).
-        // value/textContent bukan sink Trusted Types, jadi aman.
-        const shareUrl = 'http://web:5000/view?rule=' + encodeURIComponent(rawRule || '');
+        const shareUrl = window.location.origin + '/view?rule=' + encodeURIComponent(rawRule || '');
         const shareInput = document.getElementById('share-url');
         shareInput.value = shareUrl;
 

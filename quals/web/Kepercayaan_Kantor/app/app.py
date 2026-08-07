@@ -1,27 +1,21 @@
-from flask import Flask, render_template, request, Response, make_response
+from flask import Flask, render_template, request, Response, make_response, jsonify
 import os
 import hashlib
 import requests
-from urllib.parse import urlparse
+from urllib.parse import urlparse, quote
 
 app = Flask(__name__)
 
-# GZCTF injects the per-team flag via GZCTF_FLAG. Fall back to FLAG (local
-# docker-compose testing) and finally a dummy value so the app never crashes
-# if neither is set.
-FLAG = os.environ.get("GZCTF_FLAG") or os.environ.get("FLAG", "ITFest2026{dummy}")
+FLAG = os.environ.get("GZCTF_FLAG") or os.environ.get("FLAG", "ITFest26{local_dummy}")
 ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "changeme")
 
-# CSRF token dibutuhkan untuk mengambil flag. Nilainya HANYA muncul di
-# /admin/dashboard, dan halaman itu hanya bisa dibaca jika request membawa
-# cookie admin_session yang valid (httpOnly -> hanya bisa dibaca lewat fetch
-# same-origin dari konteks admin, mis. lewat XSS).
+WEB_HOST = os.environ.get("WEB_HOST", "http://web:5000").rstrip("/")
+_wh = urlparse(WEB_HOST)
+INTERNAL_NETLOC = _wh.netloc or "web:5000"
+INTERNAL_SCHEME = _wh.scheme or "http"
+
 CSRF = hashlib.md5(("csrf|" + ADMIN_TOKEN).encode()).hexdigest()
 
-# CSP diperketat dibanding versi lama:
-#  - frame-src 'none'      -> mematikan trik <iframe srcdoc> versi lama
-#  - connect-src 'self'    -> fetch/XHR/beacon ke luar diblok (exfil harus navigasi)
-#  - trusted-types notePolicy -> attacker tidak bisa bikin policy sendiri
 CSP = (
     "default-src 'self'; "
     "script-src 'self' 'unsafe-inline'; "
@@ -33,10 +27,6 @@ CSP = (
     "require-trusted-types-for 'script'; "
     "trusted-types notePolicy;"
 )
-
-# Dalam satu container GZCTF, bot jalan sebagai proses tetangga di
-# 127.0.0.1, bukan hostname docker-compose "web"/"bot" lagi.
-SELF_HOST = os.environ.get("SELF_HOST", "127.0.0.1:5000")
 
 
 def is_admin(req):
@@ -50,7 +40,6 @@ def index():
 
 @app.route('/view')
 def view():
-    # Catatan direfleksikan client-side ke innerHTML lewat Trusted Types.
     resp = make_response(render_template('view.html'))
     resp.headers['Content-Security-Policy'] = CSP
     return resp
@@ -58,7 +47,6 @@ def view():
 
 @app.route('/admin/dashboard')
 def admin_dashboard():
-    # Hanya admin (cookie valid) yang bisa melihat CSRF token di sini.
     if not is_admin(request):
         return Response("Forbidden", status=403)
     resp = make_response(render_template('dashboard.html', csrf=CSRF))
@@ -68,7 +56,6 @@ def admin_dashboard():
 
 @app.route('/admin/flag', methods=['POST'])
 def admin_flag():
-    # Butuh DUA hal: cookie admin_session valid + CSRF token yang benar.
     if not is_admin(request):
         return Response("Forbidden", status=403)
     if request.form.get('csrf') != CSRF:
@@ -85,13 +72,13 @@ def report():
 
         try:
             parsed = urlparse(url)
-            if parsed.hostname in ['localhost', '127.0.0.1', '0.0.0.0']:
-                url = parsed._replace(netloc=SELF_HOST).geturl()
+            if parsed.path:
+                url = parsed._replace(scheme=INTERNAL_SCHEME, netloc=INTERNAL_NETLOC).geturl()
         except Exception:
             pass
 
         try:
-            bot_url = os.environ.get('BOT_URL', 'http://127.0.0.1:3000/visit')
+            bot_url = os.environ.get('BOT_URL', 'http://bot:3000/visit')
             r = requests.post(bot_url, json={'url': url}, timeout=5)
             if r.status_code == 200:
                 return render_template('report.html', msg="Admin will review your note shortly.")
@@ -100,6 +87,31 @@ def report():
             return render_template('report.html', msg="Failed to contact admin bot.")
 
     return render_template('report.html')
+
+
+@app.route('/api/health')
+def api_health():
+    return jsonify(status="ok", app="web-kantor", version="1.0")
+
+
+@app.route('/api/report', methods=['POST'])
+def api_report():
+    data = request.get_json(silent=True) or {}
+    rule = data.get('rule')
+    if not isinstance(rule, str) or not rule.strip():
+        return jsonify(ok=False, error="Field 'rule' wajib diisi"), 400
+
+    view_url = WEB_HOST + '/view?rule=' + quote(rule, safe='')
+    try:
+        bot_url = os.environ.get('BOT_URL', 'http://bot:3000/visit')
+        r = requests.post(bot_url, json={'url': view_url}, timeout=5)
+        if r.status_code == 200:
+            return jsonify(ok=True,
+                           message="Catatan dikirim. Bot admin akan segera meninjau.",
+                           view_url=view_url)
+        return jsonify(ok=False, error=f"Bot menolak: {r.text}"), 502
+    except Exception:
+        return jsonify(ok=False, error="Gagal menghubungi bot admin."), 502
 
 
 if __name__ == '__main__':

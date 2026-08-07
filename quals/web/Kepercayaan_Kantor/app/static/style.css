@@ -25,7 +25,6 @@ body {
     line-height: 1.55;
 }
 
-/* ---- Top bar ---- */
 .topbar {
     background: var(--surface);
     border-bottom: 1px solid var(--line);
@@ -63,7 +62,6 @@ body {
 }
 .topbar nav a:hover { color: var(--ink); }
 
-/* ---- Page ---- */
 .page {
     max-width: 720px;
     margin: 0 auto;
@@ -73,7 +71,6 @@ body {
 .page-head h1 { margin: 0; font-size: 21px; font-weight: 600; }
 .page-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 
-/* ---- Card ---- */
 .card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -83,7 +80,6 @@ body {
 }
 .card + .card { margin-top: 16px; }
 
-/* ---- Form ---- */
 .field { margin-bottom: 16px; }
 .field label {
     display: block;
@@ -134,7 +130,6 @@ input:focus {
 }
 .btn-link:hover { color: var(--accent); }
 
-/* ---- Content bits ---- */
 .note-box {
     min-height: 72px;
     padding: 16px;

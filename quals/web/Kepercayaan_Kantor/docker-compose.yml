@@ -1,0 +1,51 @@
+services:
+  web:
+    build: ./app
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:5000"
+    environment:
+      BOT_URL: http://bot:3000/visit
+      WEB_HOST: http://web:5000
+      GZCTF_FLAG: ${GZCTF_FLAG:?set GZCTF_FLAG in .env}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
+    networks:
+      - chal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://localhost:5000/api/health',timeout=3).status==200 else sys.exit(1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  bot:
+    build: ./bot
+    restart: unless-stopped
+    environment:
+      WEB_HOST: http://web:5000
+      BOT_BIND: 0.0.0.0
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
+      MAX_BOT_INSTANCES: ${MAX_BOT_INSTANCES:-5}
+    depends_on:
+      web:
+        condition: service_healthy
+    networks:
+      - chal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 1024
+
+networks:
+  chal:
+    driver: bridge
