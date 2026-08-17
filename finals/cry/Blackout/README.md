@@ -29,7 +29,7 @@ ITFest26{pray_for_ntt_m3t3r4n_l1str1k_b0b0l_v1a_gf2_m4tr1x_9921}
 ## Connection
 
 ```bash
-  nc <host> 1337
+  nc <host> 6000
 
 ```
 
