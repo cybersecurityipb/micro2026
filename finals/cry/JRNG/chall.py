@@ -5,7 +5,7 @@ from Crypto.Util.number import getPrime, bytes_to_long
 
 sys.stdout.reconfigure(line_buffering=True)
 
-FLAG = os.environ.get("FLAG", "ITFest26{pr0bs3t_k3n4_p0st_kkn_syndr0m3_m4l3s_kuly4h}")
+FLAG = os.environ.get("FLAG", "ITFest26{test_flag}")
 
 def main():
     p = getPrime(256)
