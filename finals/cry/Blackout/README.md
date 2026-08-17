@@ -8,8 +8,6 @@
 Cryptography
 
 ## Description
-Smart Meter v2.1 PT Prabsky diklaim tamper-proof. Forge token >= 10.000 kWh dan nyalakan datacenter.
-
 "No AI? I think classic is hard enough."
 
 ## Hint
