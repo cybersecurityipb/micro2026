@@ -37,7 +37,7 @@ def prabsky69(secret, payload):
     return (a ^ final_b_rot ^ (b >> 2) ^ 0xC0DEC0FFEE) & 0xFFFFFFFFFF
 
 def get_flag():
-    return os.environ.get("FLAG", "ITFest26{pray_for_ntt_m3t3r4n_l1str1k_b0b0l_v1a_gf2_m4tr1x_9921}")
+    return os.environ.get("FLAG", "ITFest26{test_flag}")
 
 def main():
     os.system('cls' if os.name == 'nt' else 'clear')
