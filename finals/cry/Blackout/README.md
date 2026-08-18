@@ -11,7 +11,7 @@ Cryptography
 "No AI? I think classic is hard enough."
 
 ## Hint
-1. Isn't `prabsky69` just XORs and shifts?
+1. `prabsky69` just XORs and shifts, is it linear?
 2. Classic local oracle. Have you tried `secret = 0`?
 3. It's an affine function over GF(2). `Tag = A * k ⊕ C`.
 4. Gaussian elimination. Matrix rank < 40? *Null space* is your friend.
