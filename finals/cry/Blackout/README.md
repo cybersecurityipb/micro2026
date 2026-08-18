@@ -11,10 +11,25 @@ Cryptography
 "No AI? I think classic is hard enough."
 
 ## Hint
-1. `prabsky69` just XORs and shifts, is it linear?
-2. Classic local oracle. Have you tried `secret = 0`?
-3. It's an affine function over GF(2). `Tag = A * k ⊕ C`.
-4. Gaussian elimination. Matrix rank < 40? *Null space* is your friend.
+1. `prabsky69` just XORs and shifts, it is affine function which f(A ^ B) = f(A) ^ f(B) ^ f(0).
+2. `2^40` is too much for bf. maybe split it and do MiTM will help? 
+3. The equation is `f(secret_hi) ^ f(0) ^ tag = f(secret_lo)` and some script maybe :
+```python
+C = prabsky69(0, payload)
+lookup = defaultdict(list)
+
+# Phase 1: Meet
+for s_hi in range(1 << 20):
+    val = prabsky69(s_hi << 20, payload) ^ C ^ Tag
+    lookup[val].append(s_hi << 20)
+
+# Phase 2: Match
+for s_lo in range(1 << 20):
+    val = prabsky69(s_lo, payload)
+    if val in lookup:
+        for s_lo in range(1 << 20):
+```
+4. The solution probably not just 1, but the valid is just one.
 
 ## Flag
 ```text
