@@ -9,13 +9,13 @@ Karyzrus
 Web Exploitation
 
 ## Description
-Kampus raja ngawi baru saja membuka periode pengisian KRS mereka. eberapa
+Kampus raja ngawi baru saja membuka periode pengisian KRS mereka. Beberapa
 mata kuliah memiliki prasyarat dan kuota terbatas. Katanya, semua aturan
 sudah diterapkan di sistem, coba buktikan sendiri.
 
 **Format flag:** `ITFest26{...}`
 
-Login akun nya 
+Login akun nya:
 NIM: `23140010` 
 Password: `Mahasiswa#2026` 
 
