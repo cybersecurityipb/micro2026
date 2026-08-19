@@ -11,14 +11,18 @@ HELP me recover that sh#t photo!
 
 ---
 
+
 ## Files Provided
 
-| File         | Description                                          | SHA256 Hash                                                        |
-| :----------- | :--------------------------------------------------- | :----------------------------------------------------------------- |
-| `chall.DMP`  | Memory process dump of the victim's active workspace | `9c65b12864b9f28a25bcdf3f31c4168091a09983c8ad1243659cf08f7481d3fc` |
-| `me.png.enc` | Encrypted image artifact left by the rogue utility   | `nope`                                                             |
+| File | Description | SHA256 Hash |
+| :--- | :--- | :--- |
+| [`chall.rar`](./chall.rar) | Password-protected challenge archive | `7b77bf7a07ae54873d3569cc45403d42fd5dfea9975b259bbc513ad79bdb4194` |
 
-`https://drive.google.com/drive/folders/1ojTSHKVze-kRHRu0A17kh7bvGC_GLHVP?usp=sharing`
+---
+
+## Archive Password
+
+`misorientedbutnottoroot`
 
 ---
 
@@ -29,4 +33,5 @@ HELP me recover that sh#t photo!
 ---
 
 ## Solve Path
+
 `Extract UTF-16LE strings from DMP` > `Locate repository / Gist link from Notepad buffer` > `Inspect tool source logic / reverse single-byte XOR (0x5A or 90)` > `Decrypt me.png.enc` > `Inspect recovered PNG flag`
