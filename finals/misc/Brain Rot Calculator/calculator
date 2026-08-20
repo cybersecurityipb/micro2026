@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+# DESC
+print("Has your brain rotted yet?")
+print("This calculator should only do an addition operation. But clearly there's something wrong in it. Wonder how you'll get a 67.")
+print("A + B = ?")
+print("1 + 1 =", 8)
+print("2 + 3 =", 13)
+print("4 + 2 =", 15)
+print("5 + 3 =", 22)
+print("7 + 4 =", 35)
+try:
+    a = int(input("Enter A: "))
+    b = int(input("Enter B: "))
+except KeyboardInterrupt:
+    print("\nCalculator closed.")
+    exit()
+
+result = (a*b) + 7
+
+if result == 67:
+    print("Correct!")
+
+    with open("/home/ctfuser/.flag_value", "r") as f:
+        flag = f.read().strip()
+
+    print(flag)
+else:
+    print("Wrong!")

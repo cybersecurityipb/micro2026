@@ -1,0 +1,21 @@
+# docker-compose.yml — testing lokal Kopdes (port 9999).
+#
+#   docker compose up --build -d
+#   python3 solve.py 127.0.0.1:9999
+#
+# Untuk testing GZCTF dynamic flag, set GZCTF_FLAG di environment:
+#   GZCTF_FLAG='flag{test}' docker compose up --build -d
+#
+# Di produksi (VPS/GZCTF), flag di-inject orkestrator lewat env; file ini
+# dipakai untuk uji lokal sebelum deploy.
+
+services:
+  calculator:
+    build: .
+    image: brain-rot-calculator:latest
+    container_name: brain-rot-calculator
+    restart: unless-stopped
+    environment:
+      - GZCTF_FLAG=${GZCTF_FLAG:?GZCTF_FLAG is required}
+    ports:
+      - "9999:9999"
