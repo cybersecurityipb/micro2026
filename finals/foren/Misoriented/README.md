@@ -26,11 +26,24 @@ HELP me recover that sh#t photo!
 
 ---
 
+## Hint 
+
+**Hint 1:** Check multi-byte text encoding.
+
+**Hint 2:** Try filtering Linus' famous side-project.
+
+**Hint 3:** Spot the deceptive math decoy.
+
+**Hint 4:** Reversible single-byte bitwise operation.
+
+---
+
 ## Flag
 
 `ITFest26{good!-#Thanks_for_being_my_hero}`
 
 ---
+
 
 ## Solve Path
 
