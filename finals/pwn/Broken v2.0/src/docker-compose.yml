@@ -1,0 +1,21 @@
+services:
+  broken:
+    build: .
+    image: brokenv2.0:latest
+    container_name: brokenv2.0-local
+    ports:
+      - "31337:31337"
+    environment:
+      GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{broken_local_dynamic_flag}}"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 768m
+    cpus: 1.0
