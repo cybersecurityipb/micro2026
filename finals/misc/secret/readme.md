@@ -7,7 +7,8 @@ nvrzqy
 Misc
 
 ## Description 
-pretty much McD but far easier
+pretty much McD but far easier.
+
 no brute force
 
 ## Hint
