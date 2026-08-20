@@ -21,15 +21,13 @@ Password: `Mahasiswa#2026`
 
 ## Hint
 
-**Hint 1:** Lihat request apa saja yang terjadi saat membuka detail mata
-kuliah dan menekan "Ambil Kelas".
+**Hint 1:** Coba klik "Ambil Kelas" di mata kuliah yang belum kamu penuhi prasyaratnya. Perhatikan semua request yang terjadi, bukan cuma yang gagal.
 
-**Hint 2:** Ada endpoint yang memvalidasi kelayakan sebelum enroll,
-apa sebenarnya yang diikat oleh hasil validasi itu?
+**Hint 2:** Cari request ke `POST /api/krs/validate`. Perhatikan field apa saja yang ada di response-nya.
 
-**Hint 3:** Kamu eligible untuk satu mata kuliah. bukti
-eligible itu dipakai untuk mata kuliah lain loh,
+**Hint 3:** `validation_id` cuma token acak, dia tidak menyimpan informasi "untuk mata kuliah yang mana" di dalam requestnya sendiri.
 
+**Hint 4:** Ambil `validation_id` dari mata kuliah yang kamu eligible, lalu pakai token itu saat enroll ke mata kuliah lain.
 
 ## Flag
 ```
