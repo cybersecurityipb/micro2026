@@ -1,0 +1,9 @@
+services:
+  healthybon:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      FLAG: "${FLAG:-ITFest26{FLAG_NOT_SET_ON_SERVER}}"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-change_me_to_a_strong_random_value}"
+    restart: unless-stopped
