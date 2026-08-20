@@ -1,5 +1,4 @@
 # Brain Rot Calculator
-NOTE: kalo judulnya kepanjangan bisa pendekin aja jadi 'Brainrot'
 
 ## Author
 nuby
@@ -11,9 +10,12 @@ Misc
 Has your brain rotted yet? 
 
 ## Hint
-0 + 0 = 7
+1. There's a hidden operation behind that '+' symbol.
+2. Maybe there's another number included?
+3. 0 + 0 = 7
+4. Addition only doesn't produce big enough numbers.
 
 ## Flag
 ```
-ITFest26{t00_e4sy_1snt_1t_d1d_y0u_g3t_th3_h0n0r4bl3_f1r5t_bl00d_w3ll_g00d_luck_th3n_1_h0p3_y0u_w1n_<hasil_hash>}
+ITFest26{y0u_4r3nt_br4inr0tt3d_3n0u9h_<hasil_hash>}
 ```
