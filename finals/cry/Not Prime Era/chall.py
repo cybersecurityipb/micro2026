@@ -1,4 +1,5 @@
 import random
+import os
 from Crypto.Util.number import *
 from math import gcd
 
@@ -47,7 +48,17 @@ class AECF:
         m = (s * inverse(Z, self.n2) - k) % self.n2
         return long_to_bytes(m)
 
-FLAG = open('flag.txt', 'rb').read()
+def read_flag():
+    flag_file = os.environ.get("FLAG_FILE")
+    if not flag_file:
+        raise RuntimeError("FLAG_FILE is not set")
+    with open(flag_file, "rb") as f:
+        flag = f.read().strip()
+    if not flag:
+        raise RuntimeError("dynamic flag file is empty")
+    return flag
+
+FLAG = read_flag()
 bob = AECF()
 
 enc_flag = bob.encrypt_and_sign(FLAG, bob.pub_key())

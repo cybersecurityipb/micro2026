@@ -1,7 +1,22 @@
+import { readFileSync } from 'node:fs'
+
 export const dynamic = 'force-dynamic'
 
+function getFlag() {
+  const flagFile = process.env.FLAG_FILE
+  if (!flagFile) {
+    throw new Error('FLAG_FILE is not set')
+  }
+
+  const flag = readFileSync(flagFile, 'utf8').trim()
+  if (!flag) {
+    throw new Error('dynamic flag file is empty')
+  }
+  return flag
+}
+
 export default function AdminDashboard() {
-  const flag = process.env.FLAG ?? 'ITFest26{FLAG_NOT_SET_ON_SERVER}'
+  const flag = getFlag()
 
   return (
     <main style={{ maxWidth: 720, margin: '0 auto', padding: '48px 20px' }}>

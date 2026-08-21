@@ -1,0 +1,28 @@
+# ============================================================================
+#  docker-compose.yml — deploy "ojs_ipb" ke service TCP
+#
+#  1. Pastikan Docker Desktop dapat diakses dari WSL (aktifkan WSL integration)
+#  2. docker compose up -d --build
+#  3. nc 127.0.0.1 1337   (atau: python3 exploit.py REMOTE HOST=127.0.0.1 PORT=1337)
+# ============================================================================
+services:
+  ojs_ipb:
+    build: .
+    image: itfest26-finals-ojs-ipb:local
+    restart: unless-stopped
+    ports:
+      - "1337:1337"        # expose challenge socket
+    environment:
+      GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{local_dynamic_flag}}"
+    init: true
+    # Hindari fork-bomb & resource hog dari participant:
+    pids_limit: 128
+    cpus: 1.0
+    mem_limit: 512m
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777,uid=10001,gid=10001
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

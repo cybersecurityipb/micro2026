@@ -2,11 +2,20 @@ const express = require("express");
 const jwt = require("jsonwebtoken");
 const cookieParser = require("cookie-parser");
 const crypto = require("crypto");
+const fs = require("fs");
 const { DatabaseSync } = require("node:sqlite");
 
 // The vulnerability: a weak HMAC signing secret that is present in rockyou.txt.
 const SECRET = process.env.JWT_SECRET || "greengoblin";
-const FLAG = process.env.GZCTF_FLAG || process.env.FLAG || "ITFest26{gr33ng0bl1n_15_1n_r0cky0u}";
+function readFlag() {
+  const flagFile = process.env.FLAG_FILE;
+  if (!flagFile) throw new Error("FLAG_FILE is not set");
+
+  const flag = fs.readFileSync(flagFile, "utf8").trim();
+  if (!flag) throw new Error("dynamic flag file is empty");
+  return flag;
+}
+const FLAG = readFlag();
 const DB_PATH = process.env.DB_PATH || "/tmp/oscorp.db";
 
 const db = new DatabaseSync(DB_PATH);
@@ -63,6 +72,7 @@ seed();
 // The flag is baked into the seeded project at startup; drop it from the env.
 delete process.env.GZCTF_FLAG;
 delete process.env.FLAG;
+delete process.env.FLAG_FILE;
 
 const app = express();
 app.use(express.urlencoded({ extended: false }));

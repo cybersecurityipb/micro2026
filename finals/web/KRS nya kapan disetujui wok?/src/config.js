@@ -6,19 +6,15 @@ const path = require('path');
 function getFlag() {
   const flagFile = process.env.FLAG_FILE;
 
-  if (flagFile) {
-    try {
-      const content = fs.readFileSync(flagFile, 'utf8').trim();
-      if (content) return content;
-    } catch (err) {
-    }
+  if (!flagFile) {
+    throw new Error('FLAG_FILE is not set');
   }
 
-  return (
-    process.env.GZCTF_FLAG ||
-    process.env.FLAG ||
-    'ITFest26{TEST_FLAG_FOR_LOCAL}'
-  );
+  const content = fs.readFileSync(flagFile, 'utf8').trim();
+  if (!content) {
+    throw new Error('dynamic flag file is empty');
+  }
+  return content;
 }
 
 module.exports = {

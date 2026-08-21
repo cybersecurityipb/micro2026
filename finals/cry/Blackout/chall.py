@@ -37,7 +37,14 @@ def prabsky69(secret, payload):
     return (a ^ final_b_rot ^ (b >> 2) ^ 0xC0DEC0FFEE) & 0xFFFFFFFFFF
 
 def get_flag():
-    return os.environ.get("FLAG", "ITFest26{test_flag}")
+    flag_file = os.environ.get("FLAG_FILE")
+    if not flag_file:
+        raise RuntimeError("FLAG_FILE is not set")
+    with open(flag_file, "r", encoding="utf-8") as f:
+        flag = f.read().strip()
+    if not flag:
+        raise RuntimeError("dynamic flag file is empty")
+    return flag
 
 def main():
     os.system('cls' if os.name == 'nt' else 'clear')

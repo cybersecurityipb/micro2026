@@ -5,7 +5,17 @@ from Crypto.Util.number import getPrime, bytes_to_long
 
 sys.stdout.reconfigure(line_buffering=True)
 
-FLAG = os.environ.get("FLAG", "ITFest26{test_flag}")
+def read_flag():
+    flag_file = os.environ.get("FLAG_FILE")
+    if not flag_file:
+        raise RuntimeError("FLAG_FILE is not set")
+    with open(flag_file, "r", encoding="utf-8") as f:
+        flag = f.read().strip()
+    if not flag:
+        raise RuntimeError("dynamic flag file is empty")
+    return flag
+
+FLAG = read_flag()
 
 def main():
     p = getPrime(256)
