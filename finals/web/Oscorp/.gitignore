@@ -1,0 +1,15 @@
+# Local runtime state — never commit these (the app recreates them)
+node_modules/
+*.db
+.env
+
+# The wordlist is a participant-provided tool, not part of the challenge
+rockyou.txt
+rockyou*.txt
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

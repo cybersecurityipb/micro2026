@@ -1,0 +1,15 @@
+{
+  "name": "oscorp-intranet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OSCORP Industries employee access portal (CTF challenge)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
