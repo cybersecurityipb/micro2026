@@ -17,4 +17,4 @@ Basically the Broken chall, but no libc now.
 - Hint 4: I already put all the "ingredients" there, no need to write anything. Ezzsrop rop rop
 
 ## Flag
-`ITFest26{nasib chall kemarin ternyata unintended akibat kekhilafan author yang agak konyol, BTW not all that is broken is useless}`
+`ITFest26{not all that is broken is useless}`
