@@ -4,7 +4,7 @@ import itertools
 from chall import prabsky69
 
 def solve():
-    r = process(['python3', 'chall.py'])
+    r = remote("chall.itfestmicroipb.web.id", 31129)
     
     r.recvuntil(b"TOKEN SUBSIDI: ")
     token_hex = r.recvline().strip().decode()

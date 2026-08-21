@@ -1,8 +1,8 @@
 from pwn import *
 from Crypto.Util.number import *
 
-r = process(['python3', 'set.py'])
-# r = remote('127.0.0.1', 3000)
+#r = process(['python3', 'set.py'])
+r = remote("chall.itfestmicroipb.web.id", 31362)
 
 r.recvuntil(b'Ciphertext: ')
 enc_r, enc_s = eval(r.recvline().strip())

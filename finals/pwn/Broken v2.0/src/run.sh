@@ -23,21 +23,18 @@ cp initramfs.cpio.gz "$TMP_DIR/initramfs_patched.cpio.gz"
 mkdir "$TMP_DIR/overlay"
 cat "$FLAG_PATH" > "$TMP_DIR/overlay/flag"
 
-# Tambahkan hanya /flag sebagai overlay cpio kedua.
+# Tambahkan hanya /flag sebagai overlay cpio kedua. GNU cpio bisa menulis
+# metadata owner root langsung ke archive, jadi tidak perlu fakeroot.
 (
     cd "$TMP_DIR/overlay"
 
-    fakeroot sh -c '
-        chown 0:0 flag
-        chmod 0400 flag
-
-        printf "flag\0" \
-            | cpio --null --create --format=newc --quiet \
-            | gzip -9 >> ../initramfs_patched.cpio.gz
-    '
+    chmod 0400 flag
+    printf "flag\0" \
+        | cpio --null --create --format=newc --owner=0:0 --quiet \
+        | gzip -9 >> ../initramfs_patched.cpio.gz
 )
 
-exec timeout --foreground 120 /usr/bin/qemu-system-x86_64 \
+exec timeout --foreground 180 /usr/bin/qemu-system-x86_64 \
     -cpu qemu64 \
     -m 64M \
     -smp 1 \
@@ -46,4 +43,4 @@ exec timeout --foreground 120 /usr/bin/qemu-system-x86_64 \
     -no-reboot \
     -kernel "$TMP_DIR/bzImage" \
     -initrd "$TMP_DIR/initramfs_patched.cpio.gz" \
-    -append "console=ttyS0 quiet loglevel=3 panic=1"
+    -append "console=ttyS0 panic=1"

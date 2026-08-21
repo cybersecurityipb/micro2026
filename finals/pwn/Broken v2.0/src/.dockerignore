@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+*.zip
+*.tar
+*.gz
+README*
+SOLVE*
+solver*
+payload*
+flag.txt
+docker-compose.yml
+compose.yaml
+__pycache__
+*.pyc

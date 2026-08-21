@@ -12,10 +12,20 @@
 services:
   calculator:
     build: .
-    image: brain-rot-calculator:latest
-    container_name: brain-rot-calculator
+    image: itfest26-finals-brain-rot-calculator:local
     restart: unless-stopped
     environment:
-      - GZCTF_FLAG=${GZCTF_FLAG:?GZCTF_FLAG is required}
+      GZCTF_FLAG: "${GZCTF_FLAG:-ITFest26{local_dynamic_flag}}"
     ports:
       - "9999:9999"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777,uid=10001,gid=10001
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5

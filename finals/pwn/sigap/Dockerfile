@@ -14,6 +14,7 @@ COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chown -R root:root /home/ctf \
     && chmod 0555 /home/ctf /home/ctf/sigap /home/ctf/libc.so.6 /home/ctf/ld-linux-x86-64.so.2 \
     && ln -s /tmp/.sigap-flag /flag.txt \
+    && ln -s /tmp/.sigap-flag /home/ctf/flag.txt \
     && chmod 0555 /usr/local/bin/docker-entrypoint.sh
 
 USER 10001:10001

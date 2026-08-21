@@ -6,7 +6,7 @@ context.log_level = 'info'
 
 def solve():
     while True:
-        r = process(['python3', 'chall.py'])
+        r = remote("chall.itfestmicroipb.web.id", 30103)
         
         r.recvuntil(b"[*] Auth Challenge : ")
         s_1337 = int(r.recvline().strip())
