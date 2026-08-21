@@ -13,7 +13,7 @@ aduh ini prosesnya ngapain yak
 
 | File | Description | SHA256 Hash |
 | :--- | :--- | :--- |
-| [`chall.DMP`](./chall.DMP) | 3933d1d362b4860a218f0645ec7fd84ca3b0a2ab4943ee82e0ef03876194b322 |
+| [`chall.DMP`](./chall.DMP) | Windows Dump File | 3933d1d362b4860a218f0645ec7fd84ca3b0a2ab4943ee82e0ef03876194b322 |
 
 ---
 
