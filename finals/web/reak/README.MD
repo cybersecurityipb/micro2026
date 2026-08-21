@@ -5,6 +5,14 @@
 Panel audit gizi internal ada di `/admin`, katanya khusus staf terautentikasi.
 Buktikan sebaliknya dan ambil flag-nya.
 
+**Des:**
+Yah ini pemula reak 
+
+**Author**
+Syalim
+
+**Flag**
+
 ## Deploy
 
 ```bash
