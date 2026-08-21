@@ -15,6 +15,12 @@ Syalim
 
 ```ITFest26{g4nt3ng_b4ng36_y4n3_s0lv3_chl_gu3_s3l4m4ty4444_<team-hash>}```
 
+**Hint:**
+
+1. Coba anuin path
+2. Kulik inisial tengah
+3. dia berlapis sih
+
 ## Deploy
 
 ```bash
