@@ -11,7 +11,9 @@ Yah ini pemula reak
 **Author**
 Syalim
 
-**Flag**
+**Flag:**
+
+```ITFest26{g4nt3ng_b4ng36_y4n3_s0lv3_chl_gu3_s3l4m4ty4444_<team-hash>}```
 
 ## Deploy
 
