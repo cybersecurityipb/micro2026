@@ -18,7 +18,7 @@ Kejadiannya begitu cepat. Adikku betul-betul jahil.
 
 **Hint 3:** Recovery.
 
-**Hint 4:** Extract.
+**Hint 4:** Case Sensitive.
 
 ---
 
