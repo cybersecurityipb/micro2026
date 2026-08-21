@@ -20,6 +20,8 @@ Syalim
 1. Coba anuin path
 2. Kulik inisial tengah
 3. dia berlapis sih
+4. /ts/ts/ts
+
 
 ## Deploy
 
