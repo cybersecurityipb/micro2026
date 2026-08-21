@@ -1,0 +1,4 @@
+thumbnail cache placeholder
+entries=0
+last_compaction=2026-03-22T01:17:44+07:00
+

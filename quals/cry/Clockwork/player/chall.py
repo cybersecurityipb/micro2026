@@ -98,7 +98,7 @@ def main():
     with open("flag.txt","rb") as f:
         FLAG = f.read().rstrip()
 
-    private_key = secrets.randbelow(N - 1) + 1
+    private_key = secrets.randbelow(N - 1) + 1  
     public_key = compress(scalar_mult(private_key, G))
     flawed_rng = BackupSignerRng()
 

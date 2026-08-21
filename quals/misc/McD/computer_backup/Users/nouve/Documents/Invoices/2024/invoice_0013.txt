@@ -1,0 +1,5 @@
+INVOICE 0013
+Vendor: Kopi Sudut
+Amount: Rp 67.500
+Status: pending
+

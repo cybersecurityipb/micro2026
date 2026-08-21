@@ -1,0 +1,3 @@
+Registry hive backup placeholder.
+Boot configuration snapshot only.
+

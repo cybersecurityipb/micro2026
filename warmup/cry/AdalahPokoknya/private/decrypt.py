@@ -23,14 +23,14 @@ def decrypt(ciphertext):
     return " ".join(decoded_words)
 
 
-with open("encrypted.txt", "r", encoding="ascii") as file:
+with open("out (9).txt", "r", encoding="ascii") as file:
     ciphertext = file.read().strip()
-
 
 # Decode lapisan luar
 plaintext = decrypt(ciphertext)
 
-# Ambil ciphertext flag secara manual
+print(plaintext)
+# Hasil lapisan luar dianggap sebagai ciphertext flag
 encoded_flag = plaintext
 
 # Decode lapisan flag

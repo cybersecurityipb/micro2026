@@ -1,0 +1,5 @@
+INVOICE 0012
+Vendor: Lintas Media
+Amount: Rp 184.000
+Status: paid
+

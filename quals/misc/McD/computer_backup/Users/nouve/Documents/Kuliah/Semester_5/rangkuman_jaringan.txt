@@ -1,0 +1,9 @@
+OSI layer quick notes:
+1 physical
+2 data link
+3 network
+4 transport
+5 session
+6 presentation
+7 application
+

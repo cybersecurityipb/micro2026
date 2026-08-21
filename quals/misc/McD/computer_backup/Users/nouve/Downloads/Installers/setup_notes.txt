@@ -1,0 +1,7 @@
+Downloaded installers:
+- paint-lite-2.4.exe
+- noteslite-1.8.1.exe
+- pdf-reader-update.exe
+
+Checksum list moved to old drive.
+
