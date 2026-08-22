@@ -15,6 +15,7 @@ Cryptography
 2. `2^40` is too much for bf. Maybe split it and do MitM will help?
 3. The equation is `f(secret_hi) ^ f(0) ^ tag = f(secret_lo)` and some script maybe:
 ```python
+from collections import defaultdict
 C = prabsky69(0, payload)
 lookup = defaultdict(list)
 candidates = []
