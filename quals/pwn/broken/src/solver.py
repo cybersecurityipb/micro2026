@@ -1,5 +1,12 @@
 #!/usr/bin/python3
 
+
+# NOTE:
+# Soal ini aslinya intendednya ret2vDSO, tapi karena probset skill isu
+# jadinya pas kompe unintended bisa disolve pake ret2libc wkwkwk,
+# versi yang sudah diperbaiki ada di final/pwn/Broken v2.0
+
+
 from pwn import *
 
 if len(sys.argv) < 3:
