@@ -1,4 +1,0 @@
-Printer spool placeholder
-Document: formulir_daftar_ulang.pdf
-Status: printed
-

@@ -1,4 +1,0 @@
-Printer spool placeholder
-Document: struk_belanja.pdf
-Status: canceled
-

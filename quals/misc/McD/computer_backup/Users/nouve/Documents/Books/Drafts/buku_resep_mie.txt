@@ -1,6 +1,0 @@
-Judul: Buku Resep Mie Anak Kos
-
-Bab 1: Rebus air.
-Bab 2: Jangan lupa bumbu.
-Bab 3: Ini bukan file target.
-
